@@ -11,9 +11,12 @@
 #   - Uses persistent Azure Files storage: ~/clouddrive/bin/terraform
 #   - Installs a small command wrapper in ~/.local/bin/terraform
 #   - Azure Cloud Shell commonly places ~/.local/bin before /usr/local/bin.
-#   - Does NOT edit .bashrc, .bash_profile, PROMPT_COMMAND, Docker settings,
-#     aliases, Azure RBAC, resource groups, subscriptions, or Terraform state.
+#   - In repair mode, adds a managed PMWI Terraform PATH block to ~/.bashrc.
+#   - Does NOT modify .bash_profile, PROMPT_COMMAND, Docker settings or aliases.
+#   - Does NOT change Azure RBAC, resource groups or subscriptions.
+#   - Does NOT modify Terraform state or configure a remote backend.
 #   - Does NOT run terraform init/plan/apply or create Azure resources.
+#   - --check-only verifies the setup without persistent file changes.
 #
 # Usage:
 #   bash PMWI-TF004-CloudShell-Startup-Rescue.sh
@@ -177,19 +180,24 @@ fi
 
 section "4. VERIFY COMMAND SELECTION"
 
-    # Make ~/.local/bin available in future interactive Bash sessions.
-    BASHRC="${HOME}/.bashrc"
-    PATH_START='# BEGIN PMWI TF004 TERRAFORM PATH'
-    PATH_END='# END PMWI TF004 TERRAFORM PATH'
-    if ! grep -Fq "$PATH_START" "$BASHRC" 2>/dev/null; then
-      {
-        echo "$PATH_START"
-        echo 'case ":${PATH}:" in *":${HOME}/.local/bin:"*) ;; *) export PATH="${HOME}/.local/bin:${PATH}" ;; esac'
-        echo "$PATH_END"
-      } >> "$BASHRC"
-    fi
+# Persist the managed PATH block only in repair mode. Check-only mode
+# must not modify shell startup files.
+if [[ "$CHECK_ONLY" -eq 0 ]]; then
+  BASHRC="${HOME}/.bashrc"
+  PATH_START='# BEGIN PMWI TF004 TERRAFORM PATH'
+  if ! grep -Fq "$PATH_START" "$BASHRC" 2>/dev/null; then
+    {
+      echo "$PATH_START"
+      echo 'case ":${PATH}:" in *":${HOME}/.local/bin:"*) ;; *) export PATH="${HOME}/.local/bin:${PATH}" ;; esac'
+      echo '# END PMWI TF004 TERRAFORM PATH'
+    } >> "$BASHRC"
+  fi
+  pass "Managed Terraform PATH block is present in ~/.bashrc."
+else
+  pass "Check-only mode: ~/.bashrc was not modified."
+fi
 
-    # In this session, place ~/.local/bin first without editing shell startup files.
+# Put ~/.local/bin first in the current shell so command selection is verified.
 case ":${PATH:-}:" in
   *":${USER_BIN_DIR}:"*) ;;
   *) export PATH="${USER_BIN_DIR}:${PATH:-}" ;;
@@ -256,14 +264,20 @@ fi
 
 section "6. PRESERVE EXISTING CLOUD SHELL SETTINGS"
 
+echo "Shell configuration:"
+if [[ "$CHECK_ONLY" -eq 0 ]]; then
+  echo "  - Added or confirmed the managed PMWI Terraform PATH block in ~/.bashrc."
+else
+  echo "  - Check-only mode: no shell startup file was modified."
+fi
 echo "No changes were made to:"
-echo "  - ~/.bashrc or ~/.bash_profile"
+echo "  - ~/.bash_profile"
 echo "  - PROMPT_COMMAND or shell history settings"
 echo "  - Docker environment or Docker socket configuration"
 echo "  - Existing aliases or prompt theme"
 echo "  - Azure RBAC, resource groups, or subscription configuration"
 echo "  - Terraform state, backends, or Azure resources"
-pass "Existing shell and Azure configuration was left untouched."
+pass "Existing settings were preserved except for the managed PATH block in ~/.bashrc during repair mode."
 
 section "7. FINAL RESULT"
 

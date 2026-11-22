@@ -22,12 +22,17 @@
 #   - Checks Azure CLI sign-in, subscription and the student's resource group.
 #   - Produces a report under ~/clouddrive/pmwi-logs.
 #
+# It DOES:
+#   - Add a managed PMWI Terraform PATH block to ~/.bashrc during setup mode.
+#   - Install the course-pinned Terraform binary and wrapper in persistent storage.
+#
 # It does NOT:
-#   - Change .bash_profile, PROMPT_COMMAND, aliases or Docker settings.
+#   - Modify .bash_profile, PROMPT_COMMAND, aliases or Docker settings.
 #   - Change Azure subscriptions or permissions.
 #   - Create, modify or delete Azure resources.
 #   - Run terraform init, plan, apply, destroy, import or state commands.
 #   - Configure a remote backend or create Terraform state.
+#   - Make persistent changes when run with --check-only.
 #
 set -Eeuo pipefail
 
@@ -163,20 +168,24 @@ else
   pass "PMWI Terraform wrapper exists."
 fi
 
-    # Make ~/.local/bin available in future interactive Bash sessions.
-    BASHRC="${HOME}/.bashrc"
-    PATH_START='# BEGIN PMWI TF004 TERRAFORM PATH'
-    PATH_END='# END PMWI TF004 TERRAFORM PATH'
-    if ! grep -Fq "$PATH_START" "$BASHRC" 2>/dev/null; then
-      {
-        echo "$PATH_START"
-        echo 'case ":${PATH}:" in *":${HOME}/.local/bin:"*) ;; *) export PATH="${HOME}/.local/bin:${PATH}" ;; esac'
-        echo "$PATH_END"
-      } >> "$BASHRC"
-    fi
+# Persist the managed PATH block only in setup mode. Check-only mode
+# must not modify shell startup files.
+if [[ "$CHECK_ONLY" -eq 0 ]]; then
+  BASHRC="${HOME}/.bashrc"
+  PATH_START='# BEGIN PMWI TF004 TERRAFORM PATH'
+  if ! grep -Fq "$PATH_START" "$BASHRC" 2>/dev/null; then
+    {
+      echo "$PATH_START"
+      echo 'case ":${PATH}:" in *":${HOME}/.local/bin:"*) ;; *) export PATH="${HOME}/.local/bin:${PATH}" ;; esac'
+      echo '# END PMWI TF004 TERRAFORM PATH'
+    } >> "$BASHRC"
+  fi
+  pass "Managed Terraform PATH block is present in ~/.bashrc."
+else
+  pass "Check-only mode: ~/.bashrc was not modified."
+fi
 
-    # Make it take priority immediately in this shell. Cloud Shell's normal
-# user-local PATH includes ~/.local/bin; verify this again after reopening.
+# Put ~/.local/bin first in the current shell so command selection is verified.
 case ":${PATH:-}:" in
   *":${USER_BIN_DIR}:"*) ;;
   *) export PATH="${USER_BIN_DIR}:${PATH:-}" ;;
@@ -250,12 +259,18 @@ else
 fi
 
 section "7. SAFETY AND COURSE STATE"
-echo "This setup has not:"
-echo "  - created, changed or deleted Azure resources;"
-echo "  - changed Azure RBAC or subscription settings;"
-echo "  - modified .bashrc, .bash_profile, PROMPT_COMMAND or Docker settings;"
-echo "  - run Terraform init, plan, apply, destroy, import or state commands;"
-echo "  - configured remote state."
+echo "Shell configuration:"
+if [[ "$CHECK_ONLY" -eq 0 ]]; then
+  echo "  - Added or confirmed the managed PMWI Terraform PATH block in ~/.bashrc."
+else
+  echo "  - Check-only mode: no shell startup file was modified."
+fi
+echo "  - .bash_profile, PROMPT_COMMAND, aliases and Docker settings were not modified."
+echo "Azure and Terraform safety:"
+echo "  - No Azure resources were created, changed or deleted."
+echo "  - Azure RBAC and subscription settings were not changed."
+echo "  - Terraform init, plan, apply, destroy, import and state commands were not run."
+echo "  - Remote state was not configured."
 pass "No infrastructure deployment or Terraform state operation was performed."
 
 section "8. RESULT AND NEXT STEPS"

@@ -93,7 +93,9 @@ The script:
 - Creates `~/clouddrive/terraform-004`.
 - Saves a timestamped report under `~/clouddrive/pmwi-logs/`.
 
-The script does **not** edit `.bashrc`, `.bash_profile`, `PROMPT_COMMAND`, Docker settings or existing aliases. It does not change Azure permissions or subscription selection, create or delete Azure resources, run Terraform deployment commands, initialize Terraform, or configure remote state.
+The script adds a managed PMWI Terraform PATH block to `~/.bashrc` so that `~/.local/bin` takes priority in future interactive Bash sessions. It does not modify `~/.bash_profile`, `PROMPT_COMMAND`, Docker settings or existing aliases.
+
+The script does not change Azure permissions or subscription selection, create or delete Azure resources, run Terraform deployment commands, initialize Terraform, or configure remote state.
 
 ### Expected current-session result
 
