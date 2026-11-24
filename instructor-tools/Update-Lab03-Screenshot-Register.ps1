@@ -1,32 +1,39 @@
 $ErrorActionPreference = "Stop"
 
-$registerPath = Join-Path $PSScriptRoot "SCREENSHOTS.md"
-$imageDirectory = Join-Path $PSScriptRoot "images"
-$backupPath = Join-Path $PSScriptRoot "SCREENSHOTS.md.pre-image-verification"
+$repoRoot = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
+$labDirectory = Join-Path $repoRoot "Day01-Fundamentals/03-Variables-and-Outputs"
+
+$registerPath = Join-Path $labDirectory "SCREENSHOTS.md"
+$imageDirectory = Join-Path $labDirectory "images"
+$backupPath = Join-Path $labDirectory "SCREENSHOTS.md.pre-image-verification"
 
 if (-not (Test-Path -LiteralPath $registerPath)) {
-    throw "SCREENSHOTS.md was not found in $PSScriptRoot"
+    throw "SCREENSHOTS.md was not found: $registerPath"
 }
+
 if (-not (Test-Path -LiteralPath $imageDirectory)) {
-    throw "The images directory was not found: $imageDirectory"
+    throw "Images directory was not found: $imageDirectory"
 }
 
 if (-not (Test-Path -LiteralPath $backupPath)) {
     Copy-Item -LiteralPath $registerPath -Destination $backupPath
-    Write-Host "Backup created: $backupPath"
 }
 
 $actualFiles = @{}
 Get-ChildItem -LiteralPath $imageDirectory -File -Recurse |
     Where-Object { $_.Extension -match '^\.(png|jpg|jpeg)$' } |
-    ForEach-Object { $actualFiles[$_.Name.ToLowerInvariant()] = $_.FullName }
+    ForEach-Object {
+        $actualFiles[$_.Name.ToLowerInvariant()] = $_.FullName
+    }
 
 $lines = [System.IO.File]::ReadAllLines($registerPath)
 $completed = 0
 $missing = [System.Collections.Generic.List[string]]::new()
+
 $updatedLines = foreach ($line in $lines) {
     if ($line -match '^\| \d{2} \| `([^`]+)` \|.*\| \[[ xX]\] \|$') {
         $filename = $Matches[1]
+
         if ($actualFiles.ContainsKey($filename.ToLowerInvariant())) {
             $completed++
             $line -replace '\| \[[ xX]\] \|$', '| [x] |'
@@ -43,7 +50,7 @@ $updatedLines = foreach ($line in $lines) {
 
 [System.IO.File]::WriteAllLines(
     $registerPath,
-    $updatedLines,
+    [string[]]$updatedLines,
     [System.Text.UTF8Encoding]::new($false)
 )
 
@@ -56,9 +63,6 @@ Write-Host "Entries still outstanding: $($missing.Count)"
 
 if ($missing.Count -gt 0) {
     Write-Host ""
-    Write-Host "Files not found (their register boxes remain unchecked):"
+    Write-Host "Files not found:"
     $missing | ForEach-Object { Write-Host " - $_" }
 }
-
-Write-Host ""
-Write-Host "Completion summary remains unchanged and unchecked pending final review."

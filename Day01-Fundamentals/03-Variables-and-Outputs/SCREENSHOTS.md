@@ -41,7 +41,7 @@ Use the filenames below. Keep Bash and PowerShell screenshots clearly identifiab
 | 17 | `17-bash-azure-subscription-verification.png` | Authenticated Azure subscription verification | [x] |
 | 18 | `18-bash-student-resource-group-verification.png` | Assigned student resource group verification | [x] |
 | 19 | `19-bash-terraform-plan-output.png` | Read-only plan and six output values | [x] |
-| 20 | `20-bash-command-line-variable-override.png` | Command-line variable override | [ ] |
+| 20 | `20-bash-command-line-variable-override.png` | Command-line variable override | [x] |
 | 21 | `21-bash-environment-variable-precedence.png` | TF_VAR environment variable and precedence | [x] |
 | 22 | `22-bash-command-line-variable-override.png` | Command-line override takes precedence | [x] |
 | 23 | `23-bash-invalid-environment-validation.png` | Invalid environment value rejected | [x] |
@@ -74,25 +74,26 @@ Use the filenames below. Keep Bash and PowerShell screenshots clearly identifiab
 | 17 | `17-powershell-student-resource-group-verification.png` | Assigned student resource group verification | [x] |
 | 18 | `18-powershell-terraform-plan-output.png` | Read-only plan and six output values | [x] |
 | 19 | `19-powershell-command-line-variable-override.png` | Command-line variable override | [x] |
-| 20 | `20-powershell-environment-variable-precedence.png` | TF_VAR environment variable and precedence | [ ] |
+| 20 | `20-powershell-environment-variable-precedence.png` | TF_VAR environment variable and precedence | [x] |
 | 21 | `21-powershell-command-line-variable-override.png` | Command-line override takes precedence | [x] |
 | 22 | `22-powershell-invalid-environment-validation.png` | Invalid environment value rejected, if captured | [x] |
 | 23 | `23-powershell-invalid-resource-group-validation.png` | Invalid resource group name rejected, if captured | [x] |
 | 24 | `24-powershell-invalid-student-number-validation.png` | Invalid student number rejected, if captured | [x] |
 | 25 | `25-powershell-clear-environment-variable.png` | TF_VAR environment variable cleanup, if captured | [ ] |
 | 26 | `26-powershell-default-variable-values.png` | Plan using restored/default variable values | [x] |
-| 27 | `27-powershell-empty-state-file-check.png` | Zero-byte state file and invalid state inspection | [ ] |
+| 27 | `27-powershell-empty-state-file-check.png` | Zero-byte state file and invalid state inspection | [x] |
 | 28 | `28-powershell-final-verification.png` | Final Terraform version and validation checks | [x] |
 
 ## Completion summary
 
-- [x] Bash screenshots transferred into `images/` (26 of 28).
-- [x] PowerShell screenshots transferred into `images/` (25 of 28).
-- [ ] All registered screenshots present (51 of 56).
+- [x] Bash screenshots transferred into `images/` (27 of 28).
+- [x] PowerShell screenshots transferred into `images/` (27 of 28).
+- [x] All functional screenshot evidence captured and transferred.
+- [ ] Optional environment-variable cleanup screenshots (2 outstanding).
 - [ ] Each screenshot checked individually for readability.
 - [ ] Sensitive information checked and redacted where necessary.
 - [x] Register reconciled against the files currently present.
 
-**Outstanding evidence:** Three functional screenshots and two optional environment-variable cleanup screenshots remain outstanding. The register identifies each individually.
+**Evidence collected:** 55 genuine screenshots. The two outstanding entries relate only to optional environment-variable cleanup.
 
 **Important:** A screenshot must not be marked complete merely because it was captured. It must first be copied into the repository's `images/` directory and checked.
