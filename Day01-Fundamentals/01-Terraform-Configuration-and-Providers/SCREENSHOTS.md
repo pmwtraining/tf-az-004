@@ -1,56 +1,45 @@
-# Lab01 – Terraform Configuration and Providers
-## Screenshot Evidence Checklist
+# Lab 01 – Screenshot Evidence
 
-All screenshots must be genuine captures from the student environment.
+The following screenshots document the student workflow. The existing image files are retained in `images/`.
 
-| No. | Screenshot | Evidence |
-|---|---|---|
-| 01 | 01-cloud-shell-environment.png | Cloud Shell working directory |
-| 02 | 02-terraform-version.png | Terraform CLI 1.12.2 |
-| 03 | 03-configuration-files.png | Terraform configuration files |
-| 04 | 04-terraform-init.png | Successful provider initialisation |
-| 05 | 05-provider-version.png | AzureRM provider 4.74.0 |
-| 06 | 06-lock-file.png | Provider dependency lock file |
-| 07 | 07-terraform-validate.png | Successful configuration validation |
-| 08 | 08-terraform-plan.png | Successful Terraform plan |
+## Required screenshots
 
-## Screenshot 01 – Cloud Shell Environment
+| File | Evidence to show |
+|---|---|
+| `01-cloud-shell-environment.png` | Azure Cloud Shell open in the course repository. |
+| `02-terraform-version.png` | `terraform version` showing Terraform CLI `1.12.2`. |
+| `03-configuration-files.png` | The supplied `versions.tf`, `provider.tf` and `main.tf` configuration. |
+| `04-terraform-init.png` | Successful `terraform init -input=false -lockfile=readonly`. |
+| `05-provider-version.png` | Provider selection showing AzureRM `4.74.0`. |
+| `06-lock-file.png` | `.terraform.lock.hcl` showing the AzureRM provider version and checksums. |
+| `07-terraform-validate.png` | Successful `terraform validate`. |
+| `08-terraform-plan.png` | Plan output showing the data-source read and no managed-resource changes. |
 
-![Cloud Shell environment](images/01-cloud-shell-environment.png)
+## Capture requirements
 
-## Screenshot 02 – Terraform Version
+- Capture the actual Cloud Shell output; do not fabricate or edit command results.
+- Ensure the Terraform CLI version is readable in screenshot 02.
+- Ensure AzureRM provider version `4.74.0` is readable in screenshots 05 and 06.
+- Screenshot 08 must show that no managed Azure resources are proposed for creation, modification or destruction.
+- Do not run `terraform apply` or `terraform destroy` to obtain evidence.
+- Do not expose passwords, access tokens, client secrets, private keys or other credentials.
+- Avoid exposing personal account information. If subscription or tenant identifiers are visible, redact them before publishing screenshots outside the classroom.
+- Keep the original image filenames so the Markdown references remain valid.
+
+## Embedded evidence
+
+![Azure Cloud Shell environment](images/01-cloud-shell-environment.png)
 
 ![Terraform version](images/02-terraform-version.png)
 
-## Screenshot 03 – Configuration Files
-
 ![Terraform configuration files](images/03-configuration-files.png)
-
-## Screenshot 04 – Terraform Initialisation
 
 ![Terraform init](images/04-terraform-init.png)
 
-## Screenshot 05 – Provider Version
-
 ![AzureRM provider version](images/05-provider-version.png)
 
-## Screenshot 06 – Dependency Lock File
+![Provider lock file](images/06-lock-file.png)
 
-![Terraform lock file](images/06-lock-file.png)
-
-## Screenshot 07 – Terraform Validation
-
-![Terraform validation](images/07-terraform-validate.png)
-
-## Screenshot 08 – Terraform Plan
+![Terraform validate](images/07-terraform-validate.png)
 
 ![Terraform plan](images/08-terraform-plan.png)
-
-## Validation Standards
-
-- Terraform CLI: 1.12.2
-- AzureRM provider: 4.74.0
-- Configuration validation must succeed.
-- Terraform plan must not create or modify infrastructure.
-- Do not run terraform apply for this read-only lab.
-- Never include passwords, access tokens or secrets in screenshots.
