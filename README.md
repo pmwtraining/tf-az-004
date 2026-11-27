@@ -37,4 +37,4 @@ git clone https://github.com/pmwtraining/tf-az-004.git
 - `Shared/`
 - `Instructor/` (instructor-only material; keep out of the student repository)
 
-This is a starter scaffold. All labs require authoring, testing and instructor approval before release.
+
