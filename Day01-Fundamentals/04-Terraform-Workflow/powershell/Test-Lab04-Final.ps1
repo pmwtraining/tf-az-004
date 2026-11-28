@@ -1,4 +1,5 @@
 param()
+Set-Location (Join-Path $PSScriptRoot "../../..")
 
 $ErrorActionPreference = "Continue"
 $Failures = 0

@@ -1,6 +1,7 @@
-$ErrorActionPreference = "Stop"
-
 $OriginalLocation = Get-Location
+
+Set-Location (Join-Path $PSScriptRoot "../terraform")
+$ErrorActionPreference = "Stop"
 
 try {
     Write-Host "`n========================================" -ForegroundColor Cyan

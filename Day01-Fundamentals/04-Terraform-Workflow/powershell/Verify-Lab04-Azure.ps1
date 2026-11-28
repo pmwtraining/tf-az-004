@@ -1,3 +1,4 @@
+Set-Location (Join-Path $PSScriptRoot "..")
 $ErrorActionPreference = "Stop"
 
 Write-Host "`n========================================" -ForegroundColor Cyan

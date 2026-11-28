@@ -11,7 +11,13 @@ Instructor/
 **/terraform/terraform.tfvars
 
 # Student-specific Terraform files
-**/terraform/terraform.tfvars
 **/terraform/terraform.tfstate
 **/terraform/terraform.tfstate.*
 **/terraform/.terraform/
+
+# Local-only backups and audit evidence
+**/*.bak
+**/*.backup-*
+**/*.pre-*
+/_evidence/
+Day01-Fundamentals/03-Variables-and-Outputs/images/Lab03-Screenshots.zip
