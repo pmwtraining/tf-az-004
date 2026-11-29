@@ -1,30 +1,56 @@
-# Lab Screenshot Checklist
+# Module 06 - Screenshot Evidence
 
-Capture genuine screenshots from the student environment.
+Capture genuine screenshots from the tested Azure Cloud Shell environment. Do not create, edit, or fabricate terminal output.
 
-| Number | Screenshot | Evidence | Complete |
-|---|---|---|---|
-| 01 | cloud-shell-environment.png | Working directory and environment | [ ] |
-| 02 | terraform-version.png | Terraform 1.12.2 verification | [ ] |
-| 03 | configuration-files.png | Relevant Terraform configuration | [ ] |
-| 04 | terraform-init.png | Successful Terraform initialisation | [ ] |
-| 05 | provider-version.png | Required provider version | [ ] |
-| 06 | lock-file.png | Dependency lock file present | [ ] |
-| 07 | terraform-validate.png | Successful configuration validation | [ ] |
-| 08 | terraform-plan.png | Terraform plan results | [ ] |
-| 09 | execution-result.png | Successful execution, where applicable | [ ] |
-| 10 | azure-verification.png | Azure resource verification, where applicable | [ ] |
-| 11 | cleanup.png | Successful cleanup, where applicable | [ ] |
+Keep the evidence to these three screenshots:
 
-## Screenshot storage
+## 1. Bash validation
 
-Save all screenshots in this lab's `images/` directory.
+**Filename:** `module06-bash-validation.png`
 
-## Screenshot standards
+Capture the Bash validation run showing:
+- Terraform CLI version `1.12.2`.
+- AzureRM provider version `4.74.0`.
+- `terraform init`, formatting and validation checks.
+- The final validation summary: `PASS=11 FAIL=0` and `MODULE 06 BASH VALIDATION PASSED`.
 
-- Use genuine screenshots from the student environment.
-- Ensure commands and output are readable.
-- Redact credentials, tokens and secrets.
-- Include Bash and PowerShell evidence where applicable.
-- Remove checklist items that are not relevant to this lab.
-- Embed screenshots in the relevant sections of the lab instructions.
+## 2. PowerShell validation
+
+**Filename:** `module06-powershell-validation.png`
+
+Capture the PowerShell validation evidence showing:
+- Terraform CLI version `1.12.2`.
+- AzureRM provider version `4.74.0`.
+- Formatting and validation checks.
+- The successful PowerShell variable-precedence test results.
+
+## 3. Variable precedence results
+
+**Filename:** `module06-variable-precedence-results.png`
+
+Capture the relevant plan outputs demonstrating:
+- Default and automatic variable-file precedence: `08-auto-tfvars-20`.
+- Environment variable case: `08-auto-tfvars-20`.
+- CLI variable files in first-then-last order: `11-cli-var-file-last`.
+- CLI variable files in reverse order: `10-cli-var-file-first`.
+- Explicit CLI `-var` override: `12-cli-var-last`.
+
+## Evidence rules
+
+- These are the maximum three screenshots for this module.
+- Screenshots must show real output from the tested classroom environment.
+- Bash and PowerShell evidence must both be represented.
+- Do not run `terraform apply` to obtain screenshots. This module is configuration-only and must not deploy Azure resources.
+- Store the PNG files in this module directory alongside this checklist.
+- Before release, confirm that all three PNG files exist and are readable.
+<!-- MODULE06-SUMMARY-EVIDENCE-START -->
+## Required evidence
+
+Capture **one genuine summary screenshot** for this module.
+
+- Required filename: `module06-summary.png`
+- Save it in this module's `screenshots/` directory.
+- The screenshot should show the completed Bash and PowerShell validation results and the key variable-precedence outcomes.
+- Use authentic terminal output; do not fabricate or alter test results.
+
+<!-- MODULE06-SUMMARY-EVIDENCE-END -->
