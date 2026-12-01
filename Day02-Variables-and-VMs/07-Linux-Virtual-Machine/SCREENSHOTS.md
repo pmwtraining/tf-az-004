@@ -1,30 +1,19 @@
-# Lab Screenshot Checklist
+# Module 07 – Screenshot Evidence
 
-Capture genuine screenshots from the student environment.
+Capture one genuine, readable summary screenshot from the student environment.
 
-| Number | Screenshot | Evidence | Complete |
-|---|---|---|---|
-| 01 | cloud-shell-environment.png | Working directory and environment | [ ] |
-| 02 | terraform-version.png | Terraform 1.12.2 verification | [ ] |
-| 03 | configuration-files.png | Relevant Terraform configuration | [ ] |
-| 04 | terraform-init.png | Successful Terraform initialisation | [ ] |
-| 05 | provider-version.png | Required provider version | [ ] |
-| 06 | lock-file.png | Dependency lock file present | [ ] |
-| 07 | terraform-validate.png | Successful configuration validation | [ ] |
-| 08 | terraform-plan.png | Terraform plan results | [ ] |
-| 09 | execution-result.png | Successful execution, where applicable | [ ] |
-| 10 | azure-verification.png | Azure resource verification, where applicable | [ ] |
-| 11 | cleanup.png | Successful cleanup, where applicable | [ ] |
+| Screenshot | Evidence | Complete |
+|---|---|---|
+| `module07-summary.png` | Terraform 1.12.2, AzureRM 4.74.0 lock selection, successful validation and reviewed plan; if deployment was authorised, VM and SSH verification | [ ] |
 
-## Screenshot storage
+Save the single summary image as `screenshots/module07-summary.png`.
 
-Save all screenshots in this lab's `images/` directory.
+Redact credentials, tokens, private keys and other secrets. Do not show Terraform state contents. Use genuine terminal or Azure Portal evidence.
 
-## Screenshot standards
-
-- Use genuine screenshots from the student environment.
-- Ensure commands and output are readable.
-- Redact credentials, tokens and secrets.
-- Include Bash and PowerShell evidence where applicable.
-- Remove checklist items that are not relevant to this lab.
-- Embed screenshots in the relevant sections of the lab instructions.
+> **IMPORTANT REGION UPDATE — UK SOUTH**
+>
+> This lab now uses **UK South (`uksouth`)** instead of **Norway East (`norwayeast`)**.
+> Use `uksouth` for the Azure location when following this lab. If you created a
+> `terraform.tfvars` file from an older copy, update its `location` value to
+> `"uksouth"` before running Terraform. Do not use the previous `norwayeast`
+> setting for Module 07.

@@ -1,0 +1,55 @@
+PMWI Terraform 004 - Module 07 Release Report
+Date: 2026-12-01T01:23:16.0418967+00:00
+Repository: /home/peter/clouddrive/tf-az-004
+Branch: dev
+
+PASS (31)
+Module 07 directory exists
+Required file: README.md
+Required file: SCREENSHOTS.md
+Required file: bash/README.md
+Required file: powershell/README.md
+Required file: terraform/main.tf
+Required file: terraform/outputs.tf
+Required file: terraform/provider.tf
+Required file: terraform/variables.tf
+Required file: terraform/versions.tf
+Required file: terraform/terraform.tfvars.example
+Required file: terraform/.terraform.lock.hcl
+Terraform constraint = 1.12.2
+AzureRM constraint = 4.74.0
+Default region is uksouth
+Default VM size is Standard_D2s_v5
+Example tfvars matches UK South / Standard_D2s_v5
+Lock file selects AzureRM 4.74.0
+No backend block; local state retained
+README.md mentions UK South
+README.md mentions Standard_D2s_v5
+SCREENSHOTS.md mentions UK South
+bash/README.md mentions UK South
+powershell/README.md mentions UK South
+Terraform executable is v1.12.2
+Formatting check
+Provider initialization with read-only lock file
+Terraform validation
+Provider report confirms AzureRM 4.74.0
+Terraform plan reports no changes
+Git branch is dev
+
+WARN (14)
+README.md still contains norwayeast; check whether it is historical guidance or an active instruction
+SCREENSHOTS.md does not mention Standard_D2s_v5
+SCREENSHOTS.md still contains norwayeast; check whether it is historical guidance or an active instruction
+bash/README.md does not mention Standard_D2s_v5
+bash/README.md still contains norwayeast; check whether it is historical guidance or an active instruction
+powershell/README.md does not mention Standard_D2s_v5
+powershell/README.md still contains norwayeast; check whether it is historical guidance or an active instruction
+screenshots folder not present; create it and copy the agreed evidence images after this run
+Inspect plan script: ensure Terraform receives the quoted -out argument (for example: "-out=$PlanFile") and the same variable is used for Resolve-Path
+Local terraform.tfvars exists; ensure Git ignores it and never stage it
+Local runtime artifact exists and must not be committed: terraform.tfstate
+Local runtime artifact exists and must not be committed: module07.tfplan
+Local .terraform directory exists; it must remain ignored by Git
+Module 07 has changes to review before publication
+
+FAIL (0)
