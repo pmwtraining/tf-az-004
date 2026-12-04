@@ -1,0 +1,5 @@
+# Copy this file to terraform.tfvars and replace every placeholder.
+# Never add passwords or secrets to this file.
+subscription_id      = "00000000-0000-0000-0000-000000000000"
+resource_group_name = "rg-tf004-student01"
+workstation_ip_cidr = "203.0.113.10/32"
