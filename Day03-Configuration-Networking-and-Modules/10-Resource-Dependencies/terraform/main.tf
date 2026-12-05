@@ -23,7 +23,7 @@ resource "azurerm_subnet" "lab" {
 
 resource "azurerm_network_security_group" "lab" {
   name                = "${var.name_prefix}-nsg"
-  location            = data.azurerm_resource_group.student.location
+  location            = var.location
   resource_group_name = data.azurerm_resource_group.student.name
 
   security_rule {
@@ -51,7 +51,7 @@ resource "azurerm_subnet_network_security_group_association" "lab" {
 
 resource "azurerm_network_interface" "lab" {
   name                = "${var.name_prefix}-nic"
-  location            = data.azurerm_resource_group.student.location
+  location            = var.location
   resource_group_name = data.azurerm_resource_group.student.name
 
   ip_configuration {
