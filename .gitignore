@@ -21,3 +21,7 @@ Instructor/
 **/*.pre-*
 /_evidence/
 Day01-Fundamentals/03-Variables-and-Outputs/images/Lab03-Screenshots.zip
+!Day03-Configuration-Networking-and-Modules/11-Lifecycle-Meta-Arguments/instructor/
+!Day03-Configuration-Networking-and-Modules/11-Lifecycle-Meta-Arguments/instructor/**
+Day03-Configuration-Networking-and-Modules/11-Lifecycle-Meta-Arguments/guide-correction-backup-*/
+Day03-Configuration-Networking-and-Modules/11-Lifecycle-Meta-Arguments/refinement-backup-*/
