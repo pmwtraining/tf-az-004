@@ -1,0 +1,35 @@
+#cloud-config
+write_files:
+  - path: /var/www/html/index.html
+    owner: root:root
+    permissions: "0644"
+    content: |
+      <html>
+      <head><title>PMWI Terraform 004 - Module 14</title></head>
+      <body>
+      <h1>PMWI Terraform Associate 004</h1>
+      <p>Module 14: Connecting VMs to Azure Networks</p>
+      <p>HTTP service on TCP port 8080.</p>
+      </body>
+      </html>
+  - path: /etc/systemd/system/tf004-web.service
+    owner: root:root
+    permissions: "0644"
+    content: |
+      [Unit]
+      Description=PMWI TF004 training HTTP service
+      After=network-online.target
+      Wants=network-online.target
+
+      [Service]
+      Type=simple
+      ExecStart=/usr/bin/python3 -m http.server 8080 --directory /var/www/html
+      Restart=always
+      User=root
+
+      [Install]
+      WantedBy=multi-user.target
+runcmd:
+  - [mkdir, -p, /var/www/html]
+  - [systemctl, daemon-reload]
+  - [systemctl, enable, --now, tf004-web.service]
