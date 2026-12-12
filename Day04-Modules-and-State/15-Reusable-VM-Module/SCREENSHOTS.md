@@ -1,30 +1,29 @@
-# Lab Screenshot Checklist
+# Module 15 — Screenshot Evidence Checklist
 
-Capture genuine screenshots from the student environment.
+Course: PMWI Terraform Associate 004 — Azure
+Terraform CLI: 1.12.2
+AzureRM provider: 4.74.0
 
-| Number | Screenshot | Evidence | Complete |
+Capture genuine screenshots from the student environment. Store them in this module's `evidence/` directory. Redact credentials, tokens and other secrets. Never capture or commit private SSH keys, Terraform state files or saved plan files.
+
+| Evidence ID | Filename | Required evidence | Status |
 |---|---|---|---|
-| 01 | cloud-shell-environment.png | Working directory and environment | [ ] |
-| 02 | terraform-version.png | Terraform 1.12.2 verification | [ ] |
-| 03 | configuration-files.png | Relevant Terraform configuration | [ ] |
-| 04 | terraform-init.png | Successful Terraform initialisation | [ ] |
-| 05 | provider-version.png | Required provider version | [ ] |
-| 06 | lock-file.png | Dependency lock file present | [ ] |
-| 07 | terraform-validate.png | Successful configuration validation | [ ] |
-| 08 | terraform-plan.png | Terraform plan results | [ ] |
-| 09 | execution-result.png | Successful execution, where applicable | [ ] |
-| 10 | azure-verification.png | Azure resource verification, where applicable | [ ] |
-| 11 | cleanup.png | Successful cleanup, where applicable | [ ] |
+| M15-03 | `M15-03-reusable-vm-module-configuration.png` | Reusable Linux VM child-module configuration | Present — file checked |
+| M15-04 | `M15-04-provider-configuration.png` | AzureRM provider configuration and pinned version | Present — file checked |
+| M15-05 | `M15-05-terraform-format-validate.png` | Terraform formatting and successful validation | Present — file checked |
+| M15-06 | `M15-06-terraform-plan.png` | Reviewed deployment plan before apply | Present — file checked |
+| M15-07 | `M15-07-terraform-apply.png` | Successful Terraform apply result | Present — file checked |
+| M15-08 | `M15-08-azure-vm-provisioned.png` | VM visible and running in Azure | Present — file checked |
+| M15-09 | `M15-09-public-private-ip-outputs.png` | Terraform public and private IP outputs | Present — file checked |
+| M15-10 | `M15-10-ssh-connection.png` | Successful SSH connection to the VM | Present — file checked |
+| M15-11 | `M15-11-linux-login-verification.png` | `hostname`, `whoami` and `uname -a` output | Present — file checked |
+| M15-SSH-01 | `M15-SSH-01-cloudshell-ip-and-plan.png` | Cloud Shell source-IP and SSH firewall plan evidence | Present — file checked |
+| M15-12 | `M15-12-cleanup-verification.png` | VM, NIC, public IP and Module 15 SSH rule removed; shared networking preserved | Pending — capture after cleanup |
 
-## Screenshot storage
+## Evidence verification
 
-Save all screenshots in this lab's `images/` directory.
+The documentation finalisation script checks that the ten existing evidence files are present and larger than 1 KB. This checks file presence and size only; it does not visually inspect screenshot contents.
 
-## Screenshot standards
+## Cleanup evidence requirements
 
-- Use genuine screenshots from the student environment.
-- Ensure commands and output are readable.
-- Redact credentials, tokens and secrets.
-- Include Bash and PowerShell evidence where applicable.
-- Remove checklist items that are not relevant to this lab.
-- Embed screenshots in the relevant sections of the lab instructions.
+For M15-12, capture Azure CLI or portal evidence showing the Module 15 VM, NIC and public IP are absent, and the Module 15 SSH rule is absent. Also capture evidence that the student resource group, VNet, subnet and Module 13 NSG remain. Do not mark M15-12 complete until these checks have been performed.
