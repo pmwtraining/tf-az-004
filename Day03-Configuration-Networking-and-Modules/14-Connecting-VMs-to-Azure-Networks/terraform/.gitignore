@@ -14,3 +14,11 @@ terraform.tfvars.json
 *.auto.tfvars.json
 *.pem
 *.key
+
+# Backup files and generated plans
+*.bak
+*.bak-*
+*.backup
+*.backup-*
+*.before-restore-*
+*.tfplan
