@@ -131,3 +131,66 @@ The following screenshots demonstrate the successful completion of this lab.
 
 ### 9. Resource Group Details
 ![Azure resource group details](images/09-resource-group-details.png)
+
+<!-- PMWI-DAY01-SCREENSHOTS:START -->
+
+## Screenshot evidence and visual references
+
+This section consolidates the module's SCREENSHOTS.md checklist into the lab README. The checklist content is preserved, and available image files are embedded below.
+
+# Lab02 – Azure Resource Groups: Screenshot Evidence
+
+All screenshots must be genuine captures from the student's Azure Cloud Shell or Azure Portal session.
+
+| No. | Screenshot | Evidence required |
+|---|---|---|
+| 01 | 03-terraform-configuration.png | Terraform configuration files |
+| 02 | 04-terraform-init.png | Successful Terraform initialisation |
+| 03 | 05-provider-version.png | AzureRM provider 4.74.0 |
+| 04 | 06-lock-file.png | Generated .terraform.lock.hcl |
+| 05 | 07-terraform-validate.png | Successful terraform validate |
+| 06 | 08-terraform-plan.png | Successful read-only Terraform plan |
+| 07 | 09-resource-group-details.png | Resource group details and location |
+## Evidence standards
+
+- Capture actual command output.
+- Keep text readable.
+- Do not expose passwords, tokens or secrets.
+- Do not fabricate or edit command results.
+- Do not run terraform apply for this lab.
+- Store all images in this directory's images folder.
+
+## Screenshot gallery
+
+The following genuine lab captures are available with this lab. They are stored in the module's image/evidence folders.
+
+### 03-terraform-configuration.png
+
+![03-terraform-configuration.png](images/03-terraform-configuration.png)
+
+### 04-terraform-init.png
+
+![04-terraform-init.png](images/04-terraform-init.png)
+
+### 05-provider-version.png
+
+![05-provider-version.png](images/05-provider-version.png)
+
+### 06-lock-file.png
+
+![06-lock-file.png](images/06-lock-file.png)
+
+### 07-terraform-validate.png
+
+![07-terraform-validate.png](images/07-terraform-validate.png)
+
+### 08-terraform-plan.png
+
+![08-terraform-plan.png](images/08-terraform-plan.png)
+
+### 09-resource-group-details.png
+
+![09-resource-group-details.png](images/09-resource-group-details.png)
+
+<!-- PMWI-DAY01-SCREENSHOTS:END -->
+
