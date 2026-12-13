@@ -631,3 +631,123 @@ The following genuine lab captures are available with this lab. They are stored 
 
 <!-- PMWI-DAY01-SCREENSHOTS:END -->
 
+<!-- PMWI-DAY01-INLINE-IMAGES:START -->
+
+## Lab screenshot evidence
+
+The screenshots below are embedded from this lab's images directory and retained alongside the lab instructions.
+
+### Bash
+
+![Bash - bash terraform working directory](images/01-bash-terraform-working-directory.png)
+
+![Bash - bash terraform version](images/02-bash-terraform-version.png)
+
+![Bash - bash terraform directory contents](images/03-bash-terraform-directory-contents.png)
+
+![Bash - bash version constraints](images/04-bash-version-constraints.png)
+
+![Bash - bash azurerm provider configuration](images/05-bash-azurerm-provider-configuration.png)
+
+![Bash - bash variable definitions](images/06-bash-variable-definitions.png)
+
+![Bash - bash example variable values](images/07-bash-example-variable-values.png)
+
+![Bash - bash student variable values](images/08-bash-student-variable-values.png)
+
+![Bash - bash main terraform configuration](images/09-bash-main-terraform-configuration.png)
+
+![Bash - bash terraform version constraints](images/10-bash-terraform-version-constraints.png)
+
+![Bash - bash provider lock file](images/11-bash-provider-lock-file.png)
+
+![Bash - bash terraform init](images/12-bash-terraform-init.png)
+
+![Bash - bash terraform format check](images/13-bash-terraform-format-check.png)
+
+![Bash - bash terraform validation](images/14-bash-terraform-validation.png)
+
+![Bash - bash no existing terraform state](images/15-bash-no-existing-terraform-state.png)
+
+![Bash - bash terraform directory state check](images/16-bash-terraform-directory-state-check.png)
+
+![Bash - bash azure subscription verification](images/17-bash-azure-subscription-verification.png)
+
+![Bash - bash student resource group verification](images/18-bash-student-resource-group-verification.png)
+
+![Bash - bash terraform plan output](images/19-bash-terraform-plan-output.png)
+
+![Bash - bash command line variable override](images/20-bash-command-line-variable-override.png)
+
+![Bash - bash environment variable precedence](images/21-bash-environment-variable-precedence.png)
+
+![Bash - bash command line variable override](images/22-bash-command-line-variable-override.png)
+
+![Bash - bash invalid environment validation](images/23-bash-invalid-environment-validation.png)
+
+![Bash - bash invalid resource group validation](images/24-bash-invalid-resource-group-validation.png)
+
+![Bash - bash invalid student number validation](images/25-bash-invalid-student-number-validation.png)
+
+![Bash - bash default variable values](images/27-bash-default-variable-values.png)
+
+![Bash - bash no terraform state confirmation](images/28-bash-no-terraform-state-confirmation.png)
+
+### PowerShell
+
+![PowerShell - powershell terraform working directory](images/01-powershell-terraform-working-directory.png)
+
+![PowerShell - powershell terraform version](images/02-powershell-terraform-version.png)
+
+![PowerShell - powershell terraform directory contents](images/03-powershell-terraform-directory-contents.png)
+
+![PowerShell - powershell version constraints](images/04-powershell-version-constraints.png)
+
+![PowerShell - powershell azurerm provider configuration](images/05-powershell-azurerm-provider-configuration.png)
+
+![PowerShell - powershell variable definitions](images/06-powershell-variable-definitions.png)
+
+![PowerShell - powershell example variable values](images/07-powershell-example-variable-values.png)
+
+![PowerShell - powershell student variable values](images/08-powershell-student-variable-values.png)
+
+![PowerShell - powershell main terraform configuration](images/09-powershell-main-terraform-configuration.png)
+
+![PowerShell - powershell provider lock file](images/10-powershell-provider-lock-file.png)
+
+![PowerShell - powershell terraform init](images/11-powershell-terraform-init.png)
+
+![PowerShell - powershell terraform format check](images/12-powershell-terraform-format-check.png)
+
+![PowerShell - powershell terraform validation](images/13-powershell-terraform-validation.png)
+
+![PowerShell - powershell no existing terraform state](images/14-powershell-no-existing-terraform-state.png)
+
+![PowerShell - powershell terraform directory state check](images/15-powershell-terraform-directory-state-check.png)
+
+![PowerShell - powershell azure subscription verification](images/16-powershell-azure-subscription-verification.png)
+
+![PowerShell - powershell student resource group verification](images/17-powershell-student-resource-group-verification.png)
+
+![PowerShell - powershell terraform plan output](images/18-powershell-terraform-plan-output.png)
+
+![PowerShell - powershell command line variable override](images/19-powershell-command-line-variable-override.png)
+
+![PowerShell - powershell environment variable precedence](images/20-powershell-environment-variable-precedence.png)
+
+![PowerShell - powershell command line variable override](images/21-powershell-command-line-variable-override.png)
+
+![PowerShell - powershell invalid environment validation](images/22-powershell-invalid-environment-validation.png)
+
+![PowerShell - powershell invalid resource group validation](images/23-powershell-invalid-resource-group-validation.png)
+
+![PowerShell - powershell invalid student number validation](images/24-powershell-invalid-student-number-validation.png)
+
+![PowerShell - powershell default variable values](images/26-powershell-default-variable-values.png)
+
+![PowerShell - powershell empty state file check](images/27-powershell-empty-state-file-check.png)
+
+![PowerShell - powershell final verification](images/28-powershell-final-verification.png)
+
+<!-- PMWI-DAY01-INLINE-IMAGES:END -->
+
