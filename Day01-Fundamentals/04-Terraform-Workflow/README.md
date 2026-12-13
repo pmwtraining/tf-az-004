@@ -402,3 +402,61 @@ The following genuine lab captures are available with this lab. They are stored 
 
 <!-- PMWI-DAY01-SCREENSHOTS:END -->
 
+<!-- PMWI-DAY01-INLINE-IMAGES:START -->
+
+## Lab screenshot evidence
+
+The screenshots below are embedded from this lab's images directory and retained alongside the lab instructions.
+
+### Bash
+
+![Bash - bash terraform working directory](images/01-bash-terraform-working-directory.png)
+
+![Bash - bash terraform version](images/02-bash-terraform-version.png)
+
+![Bash - bash version constraints](images/04-bash-version-constraints.png)
+
+![Bash - bash azurerm provider configuration](images/05-bash-azurerm-provider-configuration.png)
+
+![Bash - bash main terraform configuration](images/09-bash-main-terraform-configuration.png)
+
+![Bash - bash provider lock file](images/11-bash-provider-lock-file.png)
+
+![Bash - bash terraform init](images/12-bash-terraform-init.png)
+
+![Bash - bash terraform format check](images/13-bash-terraform-format-check.png)
+
+![Bash - bash terraform validation](images/14-bash-terraform-validation.png)
+
+![Bash - bash 04 plan apply](images/bash-04-plan-apply.png)
+
+![Bash - bash 05 azure verification](images/bash-05-azure-verification.png)
+
+![Bash - bash 06 cleanup](images/bash-06-cleanup.png)
+
+### PowerShell
+
+![PowerShell - powershell terraform working directory](images/01-powershell-terraform-working-directory.png)
+
+![PowerShell - powershell terraform version](images/02-powershell-terraform-version.png)
+
+![PowerShell - powershell version constraints](images/04-powershell-version-constraints.png)
+
+![PowerShell - powershell azurerm provider configuration](images/05-powershell-azurerm-provider-configuration.png)
+
+![PowerShell - powershell provider lock file](images/10-powershell-provider-lock-file.png)
+
+![PowerShell - powershell terraform init](images/11-powershell-terraform-init.png)
+
+![PowerShell - powershell terraform format check](images/12-powershell-terraform-format-check.png)
+
+![PowerShell - powershell terraform validation](images/13-powershell-terraform-validation.png)
+
+![PowerShell - powershell 04 plan apply](images/powershell-04-plan-apply.png)
+
+![PowerShell - powershell 05 azure verification](images/powershell-05-azure-verification.png)
+
+![PowerShell - powershell 06 cleanup](images/powershell-06-cleanup.png)
+
+<!-- PMWI-DAY01-INLINE-IMAGES:END -->
+
