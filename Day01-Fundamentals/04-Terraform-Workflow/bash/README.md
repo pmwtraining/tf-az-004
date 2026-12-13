@@ -1,3 +1,11 @@
+<!-- PMWI-DAY01-STEP-IMAGES:START -->
+
+<!-- Screenshots are placed after the instructions for their mapped lab step. -->
+
+
+
+<!-- Screenshot placement is explicitly mapped to the numbered lab instructions. -->
+
 # Lab04 - Terraform Workflow (Bash)
 
 ## 1. Open the lab directory
@@ -10,6 +18,9 @@ cd Day01-Fundamentals/04-Terraform-Workflow/terraform
 pwd
 ```
 
+
+![bash: bash terraform working directory](../images/01-bash-terraform-working-directory.png)
+
 ## 2. Verify the environment
 
 ```bash
@@ -19,6 +30,11 @@ az account list --output table
 ```
 
 Confirm that Terraform is version 1.12.2 and that the correct training subscription is selected.
+
+
+![bash: bash terraform version](../images/02-bash-terraform-version.png)
+
+![bash: bash version constraints](../images/04-bash-version-constraints.png)
 
 ## 3. Prepare your variables
 
@@ -49,6 +65,11 @@ az account show --output table
 
 Do not commit terraform.tfvars. It contains student-specific configuration.
 
+
+![bash: bash azurerm provider configuration](../images/05-bash-azurerm-provider-configuration.png)
+
+![bash: bash main terraform configuration](../images/09-bash-main-terraform-configuration.png)
+
 ## 4. Initialize Terraform
 
 ```bash
@@ -57,6 +78,11 @@ terraform providers
 ```
 
 Confirm that AzureRM provider version 4.74.0 is selected and that .terraform.lock.hcl exists.
+
+
+![bash: bash provider lock file](../images/11-bash-provider-lock-file.png)
+
+![bash: bash terraform init](../images/12-bash-terraform-init.png)
 
 ## 5. Format and validate
 
@@ -68,6 +94,11 @@ terraform validate
 
 Resolve any errors before continuing.
 
+
+![bash: bash terraform format check](../images/13-bash-terraform-format-check.png)
+
+![bash: bash terraform validation](../images/14-bash-terraform-validation.png)
+
 ## 6. Create and review the initial plan
 
 ```bash
@@ -76,6 +107,9 @@ terraform show lab04.tfplan
 ```
 
 Review the plan. It should propose creating one Storage Account in your assigned resource group. Do not apply a plan that contains unexpected changes.
+
+
+![bash: bash 04 plan apply](../images/bash-04-plan-apply.png)
 
 ## 7. Apply the plan
 
@@ -102,6 +136,9 @@ az storage account show --name "$STORAGE_ACCOUNT_NAME" --resource-group "$RESOUR
 ```
 
 Confirm the Storage Account is provisioned in norwayeast and uses Standard_LRS.
+
+
+![bash: bash 05 azure verification](../images/bash-05-azure-verification.png)
 
 ## 10. Change replication to GRS
 
@@ -169,9 +206,14 @@ Azure should report ResourceNotFound for the deleted Storage Account. This is th
 
 The assigned student resource group must remain in Azure.
 
+
+![bash: bash 06 cleanup](../images/bash-06-cleanup.png)
+
 ## Important
 
 - Review every plan before applying it.
 - Do not delete the student resource group.
 - Do not commit terraform.tfvars, state files, plan files, or the .terraform directory.
 - Retain .terraform.lock.hcl as course configuration.
+
+<!-- PMWI-DAY01-STEP-IMAGES:END -->

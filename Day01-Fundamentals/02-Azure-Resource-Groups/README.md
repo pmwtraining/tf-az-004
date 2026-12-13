@@ -196,25 +196,13 @@ The following genuine lab captures are available with this lab. They are stored 
 
 <!-- PMWI-DAY01-INLINE-IMAGES:START -->
 
-## Lab screenshot evidence
+<!-- PMWI-DAY01-NAV:START -->
 
-The screenshots below are embedded from this lab's images directory and retained alongside the lab instructions.
+## Lab instructions
 
-### Additional lab screenshots
+- [Bash lab instructions](bash/README.md)
+- [PowerShell lab instructions](powershell/README.md)
 
-![terraform configuration](images/03-terraform-configuration.png)
+The screenshot register is available in [SCREENSHOTS.md](SCREENSHOTS.md).
 
-![terraform init](images/04-terraform-init.png)
-
-![provider version](images/05-provider-version.png)
-
-![lock file](images/06-lock-file.png)
-
-![terraform validate](images/07-terraform-validate.png)
-
-![terraform plan](images/08-terraform-plan.png)
-
-![resource group details](images/09-resource-group-details.png)
-
-<!-- PMWI-DAY01-INLINE-IMAGES:END -->
-
+<!-- PMWI-DAY01-NAV:END -->

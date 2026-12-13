@@ -1,3 +1,11 @@
+<!-- PMWI-DAY01-STEP-IMAGES:START -->
+
+<!-- Screenshots are placed after the instructions for their mapped lab step. -->
+
+
+
+<!-- Screenshot placement is explicitly mapped to the numbered lab instructions. -->
+
 # Lab02 – Azure Resource Groups (Bash)
 
 ## Purpose
@@ -55,6 +63,9 @@ this classroom exercise.
 
 **Do not commit `terraform.tfvars`.** It is a local student configuration file.
 
+
+![bash: terraform configuration](../images/03-terraform-configuration.png)
+
 ## 3. Initialise Terraform
 
 ```bash
@@ -70,6 +81,13 @@ Inspect the selected provider:
 ~/clouddrive/bin/terraform providers
 ```
 
+
+![bash: terraform init](../images/04-terraform-init.png)
+
+![bash: provider version](../images/05-provider-version.png)
+
+![bash: lock file](../images/06-lock-file.png)
+
 ## 4. Validate the configuration
 
 ```bash
@@ -78,6 +96,9 @@ Inspect the selected provider:
 ```
 
 Expected result: the configuration is valid.
+
+
+![bash: terraform validate](../images/07-terraform-validate.png)
 
 ## 5. Create and inspect a plan
 
@@ -97,10 +118,16 @@ resource group; it does not manage it.
 
 Do not run `terraform apply` or `terraform destroy` for this lab.
 
+
+![bash: terraform plan](../images/08-terraform-plan.png)
+
 ## 6. Compare with Azure
 
 In the Azure portal, open **Resource groups**, select your assigned resource group,
 and compare its name, location and tags with the values shown in the Terraform plan.
+
+
+![bash: resource group details](../images/09-resource-group-details.png)
 
 ## Expected result
 
@@ -116,3 +143,5 @@ account and subscription, and your access to the assigned resource group.
 
 No cleanup is required. No Azure resources are created by this lab. Keep your local
 `terraform.tfvars` and Terraform state files in place; do not commit them.
+
+<!-- PMWI-DAY01-STEP-IMAGES:END -->

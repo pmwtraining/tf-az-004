@@ -313,23 +313,13 @@ _No matching screenshot image files were found in this module's images/ or vide
 
 <!-- PMWI-DAY01-INLINE-IMAGES:START -->
 
-## Lab screenshot evidence
+<!-- PMWI-DAY01-NAV:START -->
 
-The screenshots below are embedded from this lab's images directory and retained alongside the lab instructions.
+## Lab instructions
 
-### Additional lab screenshots
+- [Bash lab instructions](bash/README.md)
+- [PowerShell lab instructions](powershell/README.md)
 
-![configuration files](images/03-configuration-files.png)
+The screenshot register is available in [SCREENSHOTS.md](SCREENSHOTS.md).
 
-![terraform init](images/04-terraform-init.png)
-
-![provider version](images/05-provider-version.png)
-
-![lock file](images/06-lock-file.png)
-
-![terraform validate](images/07-terraform-validate.png)
-
-![terraform plan](images/08-terraform-plan.png)
-
-<!-- PMWI-DAY01-INLINE-IMAGES:END -->
-
+<!-- PMWI-DAY01-NAV:END -->

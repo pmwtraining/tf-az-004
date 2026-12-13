@@ -1,3 +1,11 @@
+<!-- PMWI-DAY01-STEP-IMAGES:START -->
+
+<!-- Screenshots are placed after the instructions for their mapped lab step. -->
+
+
+
+<!-- Screenshot placement is explicitly mapped to the numbered lab instructions. -->
+
 # Lab04 - Terraform Workflow (PowerShell)
 
 ## 1. Open the lab directory
@@ -9,6 +17,9 @@ Set-Location "Day01-Fundamentals/04-Terraform-Workflow/terraform"
 Get-Location
 ```
 
+
+![powershell: powershell terraform working directory](../images/01-powershell-terraform-working-directory.png)
+
 ## 2. Verify the environment
 
 ```powershell
@@ -18,6 +29,11 @@ az account list --output table
 ```
 
 Confirm that the Terraform CLI version is exactly 1.12.2. Stop and contact the instructor if another version is installed. Confirm that the correct training subscription is selected.
+
+
+![powershell: powershell terraform version](../images/02-powershell-terraform-version.png)
+
+![powershell: powershell version constraints](../images/04-powershell-version-constraints.png)
 
 ## 3. Prepare your variables
 
@@ -46,6 +62,9 @@ az account show --output table
 
 Do not commit terraform.tfvars. It contains student-specific configuration.
 
+
+![powershell: powershell azurerm provider configuration](../images/05-powershell-azurerm-provider-configuration.png)
+
 ## 4. Initialize Terraform
 
 ```powershell
@@ -54,6 +73,11 @@ terraform providers
 ```
 
 Confirm that AzureRM provider version 4.74.0 is selected and that .terraform.lock.hcl exists.
+
+
+![powershell: powershell provider lock file](../images/10-powershell-provider-lock-file.png)
+
+![powershell: powershell terraform init](../images/11-powershell-terraform-init.png)
 
 ## 5. Format and validate
 
@@ -65,6 +89,11 @@ terraform validate
 
 Resolve any errors before continuing.
 
+
+![powershell: powershell terraform format check](../images/12-powershell-terraform-format-check.png)
+
+![powershell: powershell terraform validation](../images/13-powershell-terraform-validation.png)
+
 ## 6. Create and review the initial plan
 
 ```powershell
@@ -73,6 +102,9 @@ terraform show "lab04.tfplan"
 ```
 
 IMPORTANT: Review the complete plan before applying. It should propose creating exactly one Storage Account in your assigned resource group. Confirm that no other resources will be created, changed, or destroyed. Never apply an unexpected plan.
+
+
+![powershell: powershell 04 plan apply](../images/powershell-04-plan-apply.png)
 
 ## 7. Apply the plan
 
@@ -99,6 +131,9 @@ az storage account show --name $storageAccountName --resource-group $resourceGro
 ```
 
 Confirm the Storage Account is provisioned in norwayeast and uses Standard_LRS.
+
+
+![powershell: powershell 05 azure verification](../images/powershell-05-azure-verification.png)
 
 ## 10. Change replication to GRS
 
@@ -166,9 +201,14 @@ Azure should report ResourceNotFound for the deleted Storage Account. Terraform 
 
 The assigned student resource group must remain in Azure.
 
+
+![powershell: powershell 06 cleanup](../images/powershell-06-cleanup.png)
+
 ## Important
 
 - Review every plan before applying it.
 - Do not delete the student resource group.
 - Do not commit terraform.tfvars, state files, plan files, or the .terraform directory.
 - Retain .terraform.lock.hcl as course configuration.
+
+<!-- PMWI-DAY01-STEP-IMAGES:END -->
