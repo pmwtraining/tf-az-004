@@ -1,0 +1,38 @@
+PMWI Terraform Associate 004 — Final Housekeeping Record
+Date: 2026-12-05
+Repository: /home/student01/clouddrive/tf-az-004
+Branch: dev
+
+ACTIVE INSTRUCTOR VALIDATORS:
+- PMWI-TF004-Module09-Instructor-Validation.ps1
+- PMWI-TF004-Module10-Instructor-Validation.ps1
+
+ARCHIVED RETIRED SCRIPTS:
+- PMWI-TF004-Module08-ReadOnly-Inventory.ps1
+- PMWI-TF004-Module09-Authoring-and-Checks.ps1
+- PMWI-TF004-Module09-Terraform-Validation.ps1
+- PMWI-TF004-Module10-Authoring.ps1
+- PMWI-TF004-Module10-Complete-Checks.ps1
+- PMWI-TF004-Module10-README-Update.ps1
+
+PENDING REVIEW:
+None.
+
+VALIDATION:
+- Module 09 instructor validation: PASS.
+- Module 10 instructor validation: 29 passed, 0 failed.
+- Terraform CLI baseline: 1.12.2.
+- AzureRM provider baseline: 4.74.0.
+- Module 10 provider lock file protected with -lockfile=readonly.
+
+GIT:
+- Branch: dev.
+- HEAD and origin/dev aligned at 8f33e03.
+- Housekeeping files remain untracked pending review and approval.
+- No staging, commit, or push performed.
+
+SAFETY:
+- No files deleted.
+- No Terraform apply or destroy performed.
+- No Azure resource changes performed.
+- No student resource groups modified.

@@ -1,21 +1,14 @@
-# 05 Variable Types
+# Module 05 – Terraform Variable Types
 
-> Scaffold only – instructor authoring and validation required.
+**Purpose:** Practise primitive, collection and structural input variable types.
 
-## Objectives
-To be completed.
+**Associate 004 alignment:** 4c and 4d. Supporting workflow practice: 2a, 2b and 3a–3g.
 
-## Prerequisites
-To be completed.
+## Contents
+- `terraform/` – version constraints, provider, variables and outputs.
+- `bash/README.md` – student instructions for Bash.
+- `powershell/README.md` – student instructions for PowerShell (to be completed in the next development step).
+- `SCREENSHOTS.md` – minimal evidence requirements.
 
-## Bash instructions
-See `bash/`. Provide complete, independently tested Bash steps.
-
-## PowerShell instructions
-See `powershell/`. Provide complete, independently tested PowerShell steps.
-
-## Terraform
-See `terraform/`. Pin Terraform 1.12.2 and AzureRM 4.74.0. Commit `.terraform.lock.hcl`.
-
-## Expected results, validation, troubleshooting and cleanup
-To be completed.
+## Safety
+This is a configuration-only exercise. It creates no Azure resources and does not require `terraform apply`.

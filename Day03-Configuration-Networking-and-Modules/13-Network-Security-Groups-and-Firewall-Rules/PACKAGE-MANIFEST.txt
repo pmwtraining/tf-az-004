@@ -1,0 +1,9 @@
+PMWI Terraform Associate 004 – Module 13 package
+Terraform CLI: 1.12.2
+AzureRM provider: 4.74.0
+Region: norwaywest
+
+Run terraform init in Cloud Shell to generate authentic provider lock checksums.
+Module 12 must already be applied.
+Module 13 resources must remain until Module 14 is complete.
+The validation script does not apply or destroy. Use terraform apply after plan review; use the cleanup script only after Module 14 cleanup.

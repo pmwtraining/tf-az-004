@@ -1,0 +1,24 @@
+# Copy to terraform.tfvars and replace the example values.
+# Never put a private SSH key, password, token, or other secret in this file.
+subscription_id            = "00000000-0000-0000-0000-000000000000"
+resource_group_name        = "rg-tf004-student01"
+location                   = "uksouth"
+admin_username             = "azureuser"
+admin_ssh_public_key       = "ssh-ed25519 REPLACE_WITH_YOUR_PUBLIC_KEY"
+ssh_source_address_prefix  = "203.0.113.10/32"
+
+# Three VM definitions. Check your subscription's regional vCPU quota before deployment.
+vms = {
+  web = {
+    name = "vm-tf004-web"
+    size = "Standard_D2s_v5"
+  }
+  app = {
+    name = "vm-tf004-app"
+    size = "Standard_D2s_v5"
+  }
+  database = {
+    name = "vm-tf004-db"
+    size = "Standard_D2s_v5"
+  }
+}

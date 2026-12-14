@@ -1,0 +1,5 @@
+PMWI Terraform Associate 004 — Module 14
+Includes Terraform configuration, cloud-init HTTP service, student and instructor guides, Bash and PowerShell setup/validation scripts, outcome-aligned screenshot checklist.
+Baseline: Terraform CLI 1.12.2; AzureRM 4.74.0; Norway West; Standard_D2s_v5.
+No lock file is fabricated: generate .terraform.lock.hcl using terraform init in the target environment.
+No state, .terraform directory, tfvars or credentials are included.

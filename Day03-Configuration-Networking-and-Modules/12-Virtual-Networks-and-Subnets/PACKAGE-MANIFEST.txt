@@ -1,0 +1,14 @@
+PMWI Terraform Associate 004 – Module 12 package
+Generated: 2026-12-07
+
+Contents:
+- Student and instructor guides
+- Module README and focused screenshot checklist
+- Terraform configuration pinned to Terraform 1.12.2 and AzureRM 4.74.0
+- Bash and PowerShell student environment setup scripts
+- Bash and PowerShell validation wrappers
+
+Important:
+- Run terraform init in the target Cloud Shell environment to generate .terraform.lock.hcl with authentic provider checksums.
+- No apply/destroy, Azure changes, Git staging, commit or push are performed by the validation scripts.
+- terraform.tfvars is generated locally and ignored by Git.
