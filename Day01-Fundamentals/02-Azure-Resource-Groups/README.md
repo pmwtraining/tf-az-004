@@ -51,25 +51,25 @@ The terraform directory contains:
 
 ## Exercise
 
-Navigate to the Terraform directory:
+Navigate to the Terraform directory within /home/studentxx>:
 
     cd terraform
 
 Initialise Terraform:
 
-    ~/clouddrive/bin/terraform init
+    /home/studentxx>/clouddrive/bin/terraform init
 
 Inspect the provider:
 
-    ~/clouddrive/bin/terraform providers
+   /home/studentxx>/clouddrive/bin/terraform providers
 
 Validate the configuration:
 
-    ~/clouddrive/bin/terraform validate
+    /home/studentxx>/clouddrive/bin/terraform validate
 
 Create an execution plan:
 
-    ~/clouddrive/bin/terraform plan
+   /home/studentxx>/clouddrive/bin/terraform plan
 
 ## Expected results
 
