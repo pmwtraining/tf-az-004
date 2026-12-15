@@ -1,120 +1,127 @@
-<!-- PMWI-DAY01-STEP-IMAGES:START -->
+# Lab 04 — PowerShell Instructions
 
-<!-- Screenshots are placed after the instructions for their mapped lab step. -->
+> ## STOP — PROTECTED COURSE STORAGE ACCOUNT
+>
+> **DO NOT DELETE OR REPLACE `azurerm_storage_account.lab04`.**
+>
+> Its physical Azure name is the value returned by `terraform output -raw storage_account_name`. It is in your assigned `rg-tf004-studentNN` resource group and contains the cloned course repository.
+>
+> Keep these protection locks in place:
+> - `PMWI-Protect-ResourceGroup`
+> - `PMWI-Protect-StorageAccount`
+>
+> **Stage 6 is read-only verification. There is no destroy exercise in this lab.**
 
+Use these instructions in **Azure Cloud Shell — PowerShell**. Run commands in order. Do not skip a checkpoint.
 
-
-<!-- Screenshot placement is explicitly mapped to the numbered lab instructions. -->
-
-# Lab04 - Terraform Workflow (PowerShell)
-
-## 1. Open the lab directory
-
-From the repository root:
+## 0. Enter the lab directory
 
 ```powershell
-Set-Location "Day01-Fundamentals/04-Terraform-Workflow/terraform"
+Set-Location "$HOME/clouddrive/tf-az-004/Day01-Fundamentals/04-Terraform-Workflow/terraform"
 Get-Location
 ```
 
+Expected directory ends with `04-Terraform-Workflow/terraform`.
 
-![powershell: powershell terraform working directory](../images/01-powershell-terraform-working-directory.png)
-
-## 2. Verify the environment
+## Stage 1 — Prepare the environment
 
 ```powershell
 terraform version
-az account show --output table
-az account list --output table
+az account show --query "{user:user.name,subscription:name,tenant:tenantId}" --output table
+az account set --subscription "Terraform"
+az account show --query "{user:user.name,subscription:name,tenant:tenantId}" --output table
 ```
 
-Confirm that the Terraform CLI version is exactly 1.12.2. Stop and contact the instructor if another version is installed. Confirm that the correct training subscription is selected.
-
-
-![powershell: powershell terraform version](../images/02-powershell-terraform-version.png)
-
-![powershell: powershell version constraints](../images/04-powershell-version-constraints.png)
-
-## 3. Prepare your variables
+Set your own assigned resource group. Replace the example student number:
 
 ```powershell
-Copy-Item terraform.tfvars.example terraform.tfvars
+$StudentId = "student01"
+$ResourceGroup = "rg-tf004-$StudentId"
+az group show --name $ResourceGroup --query "{name:name,location:location,id:id}" --output table
 ```
 
-Edit terraform.tfvars using code terraform.tfvars if available; otherwise use the editor provided in Azure Cloud Shell. Set your own subscription ID, assigned resource group, region, and a globally unique Storage Account name.
-
-Example values (replace these with your own assigned values):
-
-```hcl
-subscription_id      = "YOUR-SUBSCRIPTION-ID"
-resource_group_name  = "rg-tf004-student01"
-location             = "norwayeast"
-storage_account_name = "sttf004student01abc"
-```
-
-Select your training subscription using the ID in terraform.tfvars:
+Check the protection locks:
 
 ```powershell
-$subscriptionId = (Get-Content terraform.tfvars | Where-Object { $_ -match '^\s*subscription_id\s*=' }) -replace '^.*=\s*"?([^"]+)"?\s*$', '$1'
-az account set --subscription $subscriptionId
-az account show --output table
+az lock list --resource-group $ResourceGroup --output table
 ```
 
-Do not commit terraform.tfvars. It contains student-specific configuration.
+Do not remove or alter either protection lock. If an expected lock is missing, stop and notify the instructor.
 
+**Checkpoint:** Terraform is `1.12.2`; subscription is `Terraform`; the resource group belongs to you and already exists.
 
-![powershell: powershell azurerm provider configuration](../images/05-powershell-azurerm-provider-configuration.png)
-
-## 4. Initialize Terraform
+## Stage 2 — Understand the configuration
 
 ```powershell
-terraform init -lockfile=readonly
+Get-ChildItem -Force
+Get-Content .ersions.tf
+Get-Content .\provider.tf
+Get-Content .ariables.tf
+Get-Content .\main.tf
+Get-Content .\outputs.tf
+Get-Content .	erraform.tfvars.example
+```
+
+Confirm that the configuration reads the existing resource group and manages **`azurerm_storage_account.lab04`**. Confirm `terraform.tfvars` exists and contains your allocated values; do not overwrite a working file.
+
+```powershell
+if (Test-Path .	erraform.tfvars) {
+    Write-Host "terraform.tfvars present" -ForegroundColor Green
+}
+else {
+    throw "STOP: terraform.tfvars is missing. Use the approved student setup procedure."
+}
+```
+
+**Checkpoint:** you can identify the resource group data source and the protected Storage Account resource.
+
+## Stage 3 — Initialise and validate
+
+```powershell
+terraform init
+if ($LASTEXITCODE -ne 0) { throw "terraform init failed." }
+
 terraform providers
-```
+if ($LASTEXITCODE -ne 0) { throw "terraform providers failed." }
 
-Confirm that AzureRM provider version 4.74.0 is selected and that .terraform.lock.hcl exists.
-
-
-![powershell: powershell provider lock file](../images/10-powershell-provider-lock-file.png)
-
-![powershell: powershell terraform init](../images/11-powershell-terraform-init.png)
-
-## 5. Format and validate
-
-```powershell
-terraform fmt
 terraform fmt -check
+if ($LASTEXITCODE -ne 0) { throw "Formatting check failed." }
+
 terraform validate
+if ($LASTEXITCODE -ne 0) { throw "Configuration validation failed." }
 ```
 
-Resolve any errors before continuing.
+Expected: AzureRM provider `4.74.0`; formatting and validation succeed. Do not run `terraform init -upgrade`.
 
+**Checkpoint:** all commands complete successfully.
 
-![powershell: powershell terraform format check](../images/12-powershell-terraform-format-check.png)
+## Stage 4 — Plan and deploy
 
-![powershell: powershell terraform validation](../images/13-powershell-terraform-validation.png)
-
-## 6. Create and review the initial plan
+Create and inspect a saved plan:
 
 ```powershell
-terraform plan -out="lab04.tfplan"
-terraform show "lab04.tfplan"
+terraform plan -out="lab04-create.tfplan"
+if ($LASTEXITCODE -ne 0) { throw "terraform plan failed." }
+
+terraform show "lab04-create.tfplan"
+if ($LASTEXITCODE -ne 0) { throw "Could not display the saved plan." }
 ```
 
-IMPORTANT: Review the complete plan before applying. It should propose creating exactly one Storage Account in your assigned resource group. Confirm that no other resources will be created, changed, or destroyed. Never apply an unexpected plan.
+Check carefully:
+- the plan creates only `azurerm_storage_account.lab04`;
+- it uses your assigned resource group;
+- the location is `norwayeast`;
+- the initial replication setting is `LRS`;
+- it does not create or delete a resource group.
 
-
-![powershell: powershell 04 plan apply](../images/powershell-04-plan-apply.png)
-
-## 7. Apply the plan
-
-After reviewing the plan and confirming that it is correct:
+Only after the plan has been reviewed and approved:
 
 ```powershell
-terraform apply "lab04.tfplan"
+terraform apply "lab04-create.tfplan"
+if ($LASTEXITCODE -ne 0) { throw "terraform apply failed." }
 ```
 
-## 8. Inspect Terraform state and outputs
+Inspect state and outputs:
 
 ```powershell
 terraform state list
@@ -122,93 +129,154 @@ terraform state show azurerm_storage_account.lab04
 terraform output
 ```
 
-## 9. Verify the Azure resource
+Record the physical Azure Storage Account name. This is the actual Azure name, not the Terraform address:
 
 ```powershell
-$storageAccountName = terraform output -raw storage_account_name
-$resourceGroup = (Select-String -Path terraform.tfvars -Pattern "^resource_group_name").Line.Split("=")[1].Trim().Trim('"')
-az storage account show --name $storageAccountName --resource-group $resourceGroup --output table
+$StorageName = terraform output -raw storage_account_name
+if ($LASTEXITCODE -ne 0 -or [string]::IsNullOrWhiteSpace($StorageName)) {
+    throw "STOP: could not read the protected Storage Account name from Terraform output."
+}
+Write-Host "Protected Azure Storage Account: $StorageName" -ForegroundColor Yellow
 ```
 
-Confirm the Storage Account is provisioned in norwayeast and uses Standard_LRS.
+**Checkpoint:** the Storage Account is deployed in your resource group. Keep this account; it contains the cloned course repository.
 
+## Stage 5 — Change and inspect
 
-![powershell: powershell 05 azure verification](../images/powershell-05-azure-verification.png)
-
-## 10. Change replication to GRS
-
-Edit main.tf and change the Storage Account replication setting from LRS to GRS.
-
-Generate and inspect a new plan:
+Record the current state and output:
 
 ```powershell
+terraform state list
+terraform output
+```
+
+Open `main.tf` and change only:
+
+```hcl
+account_replication_type = "LRS"
+```
+
+to:
+
+```hcl
+account_replication_type = "GRS"
+```
+
+Format, plan and inspect:
+
+```powershell
+terraform fmt
+if ($LASTEXITCODE -ne 0) { throw "terraform fmt failed." }
+
+terraform validate
+if ($LASTEXITCODE -ne 0) { throw "terraform validate failed." }
+
 terraform plan -out="lab04-grs.tfplan"
+if ($LASTEXITCODE -ne 0) { throw "GRS plan failed." }
+
 terraform show "lab04-grs.tfplan"
+if ($LASTEXITCODE -ne 0) { throw "Could not display GRS plan." }
 ```
 
-Expect an in-place update. If the plan proposes replacement or deletion, stop and ask the instructor to investigate. Do not apply an unexpected plan.
-
-After reviewing the plan:
+The plan should show an in-place update. If it proposes replacement or deletion of **`azurerm_storage_account.lab04`**, stop and ask the instructor. Do not apply it. If approved:
 
 ```powershell
 terraform apply "lab04-grs.tfplan"
-az storage account show --name $storageAccountName --resource-group $resourceGroup --query "sku.name" --output tsv
+if ($LASTEXITCODE -ne 0) { throw "GRS apply failed." }
+
+terraform output
 ```
 
-Confirm the replication setting is Standard_GRS.
-
-## 11. Restore LRS
-
-Edit main.tf and restore the replication setting to LRS.
+Verify the Storage Account in Azure:
 
 ```powershell
-terraform plan -out="lab04-restore-lrs.tfplan"
-terraform show "lab04-restore-lrs.tfplan"
+az storage account show --name $StorageName --resource-group $ResourceGroup --query "{name:name,location:primaryLocation,replication:sku.name}" --output table
 ```
 
-Review the plan and confirm it restores Standard_LRS.
+Restore `main.tf` from `GRS` to `LRS`, then:
+
+```powershell
+terraform fmt
+if ($LASTEXITCODE -ne 0) { throw "terraform fmt failed." }
+
+terraform validate
+if ($LASTEXITCODE -ne 0) { throw "terraform validate failed." }
+
+terraform plan -out="lab04-restore-lrs.tfplan"
+if ($LASTEXITCODE -ne 0) { throw "LRS restoration plan failed." }
+
+terraform show "lab04-restore-lrs.tfplan"
+if ($LASTEXITCODE -ne 0) { throw "Could not display LRS restoration plan." }
+```
+
+Confirm an in-place update back to LRS. If approved:
 
 ```powershell
 terraform apply "lab04-restore-lrs.tfplan"
-az storage account show --name $storageAccountName --resource-group $resourceGroup --query "sku.name" --output tsv
+if ($LASTEXITCODE -ne 0) { throw "LRS restoration apply failed." }
+
+terraform output
+az storage account show --name $StorageName --resource-group $ResourceGroup --query "{name:name,location:primaryLocation,replication:sku.name}" --output table
 ```
 
-## 12. Destroy the lab resource
+**Checkpoint:** Azure reports LRS and the configuration also specifies LRS. The physical Storage Account name must remain unchanged.
 
-Create and inspect a destroy plan:
+## Stage 6 — Final protection check (READ-ONLY — NO DELETION)
 
-```powershell
-terraform plan -destroy -out="lab04-destroy.tfplan"
-terraform show "lab04-destroy.tfplan"
-```
+**Do not run a destroy command or create a destroy plan. Do not remove either protection lock.**
 
-IMPORTANT: The destroy plan must target only the Storage Account created by this lab. It must not delete the student resource group.
-
-After reviewing and confirming the plan:
+Check that Terraform still tracks the protected resource:
 
 ```powershell
-terraform apply "lab04-destroy.tfplan"
-```
-
-## 13. Verify cleanup
-
-```powershell
-az storage account show --name $storageAccountName --resource-group $resourceGroup --output table
 terraform state list
+terraform state show azurerm_storage_account.lab04
 ```
 
-Azure should report ResourceNotFound for the deleted Storage Account. Terraform state list should no longer show azurerm_storage_account.lab04. It may still show data.azurerm_resource_group.student, which references the existing resource group.
+Read the physical Storage Account name from the Terraform output and verify the account still exists:
 
-The assigned student resource group must remain in Azure.
+```powershell
+$StorageName = terraform output -raw storage_account_name
+if ($LASTEXITCODE -ne 0 -or [string]::IsNullOrWhiteSpace($StorageName)) {
+    throw "STOP: could not read the protected Storage Account name from Terraform output."
+}
 
+az storage account show --name $StorageName --resource-group $ResourceGroup --query "{name:name,location:primaryLocation,replication:sku.name,id:id}" --output table
+if ($LASTEXITCODE -ne 0) {
+    throw "STOP: protected Storage Account was not verified in Azure. Contact the instructor."
+}
+```
 
-![powershell: powershell 06 cleanup](../images/powershell-06-cleanup.png)
+Confirm the assigned resource group exists:
 
-## Important
+```powershell
+az group show --name $ResourceGroup --query "{name:name,location:location}" --output table
+if ($LASTEXITCODE -ne 0) { throw "Student resource group verification failed." }
+```
 
-- Review every plan before applying it.
-- Do not delete the student resource group.
-- Do not commit terraform.tfvars, state files, plan files, or the .terraform directory.
-- Retain .terraform.lock.hcl as course configuration.
+List the resource-group locks:
 
-<!-- PMWI-DAY01-STEP-IMAGES:END -->
+```powershell
+az lock list --resource-group $ResourceGroup --output table
+```
+
+Confirm these named protections are present in the applicable scopes:
+- `PMWI-Protect-ResourceGroup`
+- `PMWI-Protect-StorageAccount`
+
+Finally, create and inspect a normal plan:
+
+```powershell
+terraform plan -out="lab04-final-review.tfplan"
+if ($LASTEXITCODE -ne 0) { throw "Final review plan failed." }
+
+terraform show "lab04-final-review.tfplan"
+if ($LASTEXITCODE -ne 0) { throw "Could not display final review plan." }
+```
+
+If the configuration and Azure resource are in sync, the plan should report no changes. If it proposes to delete or replace **`azurerm_storage_account.lab04`**, stop immediately and contact the instructor.
+
+**Checkpoint:** the account remains present, Terraform state still tracks it, Azure reports LRS, the resource group remains, and the protection locks remain in place.
+
+## Finish
+
+Capture the required evidence listed in `../SCREENSHOTS.md`. Do not commit `.tfstate`, `.tfplan`, credentials or `terraform.tfvars`. The Lab04 Storage Account and cloned course repository must remain intact.

@@ -1,75 +1,69 @@
-# Lab04 - Screenshot Evidence Checklist
+# Lab 04 — Screenshot Evidence Checklist
 
-## 1. Reused baseline evidence from Lab03
+Capture genuine evidence from your own student environment. Store images in this module's existing `images/` directory. Do not overwrite existing images unless you have verified the new capture is better. Redact credentials, tokens and sensitive values.
 
-These screenshots demonstrate the common Terraform environment and configuration steps.
-They have been copied into the Lab04 images directory without changing the originals.
+> **PROTECTED RESOURCE:** Every screenshot and final check must make clear that Terraform address **`azurerm_storage_account.lab04`** and the Azure Storage Account named by **`terraform output -raw storage_account_name`** are retained. The account contains the cloned course repository. Do not capture or perform a deletion exercise.
 
-| Shell | Screenshot |
-|---|---|
-| Bash | 01-bash-terraform-working-directory.png |
-| Bash | 02-bash-terraform-version.png |
-| Bash | 04-bash-version-constraints.png |
-| Bash | 05-bash-azurerm-provider-configuration.png |
-| Bash | 09-bash-main-terraform-configuration.png |
-| Bash | 11-bash-provider-lock-file.png |
-| Bash | 12-bash-terraform-init.png |
-| Bash | 13-bash-terraform-format-check.png |
-| Bash | 14-bash-terraform-validation.png |
-| PowerShell | 01-powershell-terraform-working-directory.png |
-| PowerShell | 02-powershell-terraform-version.png |
-| PowerShell | 04-powershell-version-constraints.png |
-| PowerShell | 05-powershell-azurerm-provider-configuration.png |
-| PowerShell | 10-powershell-provider-lock-file.png |
-| PowerShell | 11-powershell-terraform-init.png |
-| PowerShell | 12-powershell-terraform-format-check.png |
-| PowerShell | 13-powershell-terraform-validation.png |
+## Bash evidence
 
-## 2. New Lab04 evidence captured
-
-All six screenshots are present in the images directory.
-
-### Bash
-
-| Number | Filename | Evidence | Complete |
+| ID | Suggested filename | Evidence required | Status |
 |---|---|---|---|
-| 01 | bash-04-plan-apply.png | Saved Terraform plan displayed; does not independently prove apply | [x] |
-| 02 | bash-05-azure-verification.png | Azure Storage Account verification | [x] |
-| 03 | bash-06-cleanup.png | Terraform cleanup and Azure deletion verification | [x] |
+| B01 | `bash-01-environment.png` | Working directory, Terraform 1.12.2, signed-in identity and Terraform subscription | [ ] |
+| B02 | `bash-02-resource-group.png` | Existing assigned student resource group and location | [ ] |
+| B03 | `bash-03-configuration-review.png` | Terraform resource group data source and `azurerm_storage_account.lab04` resource | [ ] |
+| B04 | `bash-04-provider-lock.png` | `terraform providers` and lock file showing AzureRM 4.74.0 | [ ] |
+| B05 | `bash-05-init-validation.png` | Successful init, fmt check and validate | [ ] |
+| B06 | `bash-06-create-plan.png` | Saved plan showing only the intended Storage Account creation | [ ] |
+| B07 | `bash-07-deployed-resource.png` | Successful apply and Azure Storage Account name/verification | [ ] |
+| B08 | `bash-08-state-outputs.png` | `terraform state list`, state show and outputs; resource address visible | [ ] |
+| B09 | `bash-09-grs-plan.png` | Reviewed in-place LRS-to-GRS plan | [ ] |
+| B10 | `bash-10-grs-verification.png` | Azure reports GRS for the same Storage Account name | [ ] |
+| B11 | `bash-11-lrs-restoration.png` | Reviewed LRS restoration plan and Azure reports LRS for the same account | [ ] |
+| B12 | `bash-12-final-state-and-plan.png` | Final normal plan and state showing `azurerm_storage_account.lab04` retained | [ ] |
+| B13 | `bash-13-storage-account-retained.png` | Azure confirms the named Storage Account still exists in the assigned resource group | [ ] |
+| B14 | `bash-14-protection-locks.png` | Instructor/student evidence of `PMWI-Protect-ResourceGroup` and `PMWI-Protect-StorageAccount` in applicable scopes | [ ] |
 
-### PowerShell
+## PowerShell evidence
 
-| Number | Filename | Evidence | Complete |
+| ID | Suggested filename | Evidence required | Status |
 |---|---|---|---|
-| 01 | powershell-04-plan-apply.png | Saved Terraform plan displayed; does not independently prove apply | [x] |
-| 02 | powershell-05-azure-verification.png | Azure Storage Account verification | [x] |
-| 03 | powershell-06-cleanup.png | Terraform cleanup and Azure deletion verification | [x] |
+| P01 | `powershell-01-environment.png` | Working directory, Terraform 1.12.2, signed-in identity and Terraform subscription | [ ] |
+| P02 | `powershell-02-resource-group.png` | Existing assigned student resource group and location | [ ] |
+| P03 | `powershell-03-configuration-review.png` | Terraform resource group data source and `azurerm_storage_account.lab04` resource | [ ] |
+| P04 | `powershell-04-provider-lock.png` | `terraform providers` and lock file showing AzureRM 4.74.0 | [ ] |
+| P05 | `powershell-05-init-validation.png` | Successful init, fmt check and validate | [ ] |
+| P06 | `powershell-06-create-plan.png` | Saved plan showing only the intended Storage Account creation | [ ] |
+| P07 | `powershell-07-deployed-resource.png` | Successful apply and Azure Storage Account name/verification | [ ] |
+| P08 | `powershell-08-state-outputs.png` | `terraform state list`, state show and outputs; resource address visible | [ ] |
+| P09 | `powershell-09-grs-plan.png` | Reviewed in-place LRS-to-GRS plan | [ ] |
+| P10 | `powershell-10-grs-verification.png` | Azure reports GRS for the same Storage Account name | [ ] |
+| P11 | `powershell-11-lrs-restoration.png` | Reviewed LRS restoration plan and Azure reports LRS for the same account | [ ] |
+| P12 | `powershell-12-final-state-and-plan.png` | Final normal plan and state showing `azurerm_storage_account.lab04` retained | [ ] |
+| P13 | `powershell-13-storage-account-retained.png` | Azure confirms the named Storage Account still exists in the assigned resource group | [ ] |
+| P14 | `powershell-14-protection-locks.png` | Instructor/student evidence of `PMWI-Protect-ResourceGroup` and `PMWI-Protect-StorageAccount` in applicable scopes | [ ] |
 
-## 3. Screenshot standards
+## Capture standards
 
-- Save all screenshots in the images/ directory.
-- Use genuine terminal or Azure Portal evidence.
-- Keep commands and output readable.
-- Redact credentials, tokens and secrets.
-- Do not include Terraform state files, saved plans or credentials.
-- Retain the Bash and PowerShell filename prefixes.
+- Keep the command and its result visible in the same capture where practical.
+- Use the correct Bash or PowerShell filename prefix.
+- Capture plan review separately from successful apply.
+- A displayed plan alone does not prove that apply succeeded.
+- In final evidence, show the exact Terraform resource address and the physical Azure Storage Account name.
+- Do not capture private keys, access keys, tokens, passwords or connection strings.
+- Never capture or commit Terraform state files or saved plan files.
+- Do not mark evidence complete until the actual image exists and has been checked.
+- **There must be no destroy-plan, destroy-apply or lock-removal evidence for this lab.**
 
-## 4. Instructor verification
+## Instructor review
 
-- [x] Baseline Bash screenshots present.
-- [x] Baseline PowerShell screenshots present.
-- [x] Terraform CLI version 1.12.2 verified.
-- [x] AzureRM provider version 4.74.0 verified.
-- [x] Storage Account deployment completed during the practical exercise.
-- [x] LRS-to-GRS modification completed.
-- [x] GRS-to-LRS restoration completed.
-- [x] Storage Account destruction completed.
-- [x] Student resource group retained.
-
-## 5. Evidence clarification
-
-The Bash and PowerShell plan screenshots show saved Terraform plans only. They do not independently prove successful deployment.
-
-The Storage Account was successfully deployed, its replication configuration was changed from LRS to GRS and restored to LRS, and the resource was subsequently destroyed during the practical exercise.
-
-Azure verification and cleanup screenshots provide supporting evidence of the resource configuration and final deletion.
+- [ ] Correct Terraform and AzureRM versions confirmed.
+- [ ] Correct student subscription and resource group confirmed.
+- [ ] Initial plan targets only the Lab04 Storage Account.
+- [ ] Replication updates are in-place and verified in Azure.
+- [ ] Final normal plan reviewed; no unintended changes.
+- [ ] Terraform state still contains `azurerm_storage_account.lab04`.
+- [ ] Physical Azure Storage Account name matches Terraform output.
+- [ ] Storage Account still exists in the assigned resource group.
+- [ ] `PMWI-Protect-ResourceGroup` remains in place.
+- [ ] `PMWI-Protect-StorageAccount` remains in place, where assigned.
+- [ ] No deletion, replacement or unlock operation performed.

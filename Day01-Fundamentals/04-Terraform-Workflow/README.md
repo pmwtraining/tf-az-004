@@ -1,416 +1,198 @@
-# Lab04 - Terraform Workflow
+# Lab 04 — Terraform Workflow
 
-## Overview
+> # CRITICAL RESOURCE PROTECTION — READ BEFORE STARTING
+>
+> **DO NOT DELETE, REPLACE, RECREATE OR UNLOCK THE LAB04 STORAGE ACCOUNT.**
+>
+> The Lab04 Storage Account contains the cloned course repository. It is a protected course resource and must remain in place after this lab.
+>
+> - Terraform address: **`azurerm_storage_account.lab04`**
+> - Azure resource type: **`Microsoft.Storage/storageAccounts`**
+> - Azure Storage Account name: the exact value returned by **`terraform output -raw storage_account_name`**
+> - Resource group: **`rg-tf004-studentNN`** (your allocated student resource group)
+> - Resource-group protection lock: **`PMWI-Protect-ResourceGroup`**
+> - Storage-account protection lock: **`PMWI-Protect-StorageAccount`**
+>
+> **There is no destroy or cleanup-of-the-Storage-Account exercise in Lab04.** Do not remove either protection lock. Do not approve any plan that proposes to delete or replace `azurerm_storage_account.lab04`.
 
-This lab introduces the Terraform workflow for managing Azure infrastructure. You will configure Terraform, initialize the working directory, validate configuration, create and review an execution plan, deploy a resource, inspect Terraform state, make a configuration change, and safely remove the resource.
+**Course:** PMWI Terraform Associate 004 — Azure
+**Terraform CLI:** `1.12.2`
+**AzureRM provider:** `4.74.0`
+**Azure region:** `norwayeast`
+**State:** Local
 
-The lab uses an Azure Storage Account deployed into your assigned student resource group.
+## Purpose
 
-Terraform state remains local throughout this lab. Azure remote state is introduced later in the course.
+This lab teaches the repeatable Terraform workflow by creating, inspecting and changing one Azure Storage Account in the delegate's assigned resource group. The Storage Account is retained at the end because it contains the cloned course repository.
 
-## Learning objectives
+The lab is organised into six stages. Complete them in order and stop at each checkpoint if the expected result is not achieved.
 
-By completing this lab, you will be able to:
+## Learning outcomes
 
-- Verify the installed Terraform CLI version.
-- Initialize a Terraform working directory.
-- Understand the purpose of the provider dependency lock file.
-- Format and validate Terraform configuration.
-- Generate and inspect an execution plan.
-- Apply a reviewed Terraform plan.
-- Inspect Terraform state and output values.
-- Modify infrastructure through a configuration change.
-- Destroy lab-created infrastructure without deleting the student resource group.
+By the end of the lab, you can:
 
-## Prerequisites
+- verify the Azure and Terraform working environment;
+- explain the purpose of the Terraform configuration and provider lock file;
+- initialise, format and validate a Terraform working directory;
+- generate and inspect a saved execution plan;
+- apply an approved plan and inspect Terraform state;
+- change Storage Account replication from LRS to GRS and restore LRS;
+- perform a final, read-only review proving that the protected Storage Account remains present.
 
-Before starting, ensure that:
+## Before you start
 
-- You can access Azure Cloud Shell.
-- You are using your assigned Azure student account.
-- You have selected the training subscription.
-- Your assigned student resource group already exists.
-- You know your assigned resource group name.
-- You have completed the earlier Terraform fundamentals labs.
+You need:
 
-## Course standards
+- access to Azure Cloud Shell;
+- your assigned work/school Azure account;
+- the `Terraform` training subscription;
+- your assigned resource group, `rg-tf004-studentNN`;
+- completion of Labs 01–03.
 
-| Component | Required version or setting |
+### Course standards
+
+| Setting | Required value |
 |---|---|
-| Terraform CLI | 1.12.2 |
-| AzureRM provider | 4.74.0 |
-| Provider source | hashicorp/azurerm |
-| Azure region | norwayeast |
-| Terraform state | Local |
+| Terraform CLI | `1.12.2` |
+| Terraform constraint | `= 1.12.2` |
+| AzureRM provider | `4.74.0` |
+| Provider source | `hashicorp/azurerm` |
+| Region | `norwayeast` |
+| State | Local |
+| Resource group | Existing assigned student resource group |
 
-The configuration pins the Terraform CLI and AzureRM provider versions. The provider lock file must be retained and committed with the course configuration.
+Do not run `terraform init -upgrade`. Keep `.terraform.lock.hcl` with the course configuration. Do not commit `terraform.tfvars`, state files, saved plans, credentials or secrets.
 
-Do not routinely run terraform init -upgrade. This can change provider selections and the dependency lock file.
+## Resource names — use these exact identifiers
 
-## Lab structure
-
-| Folder or file | Purpose |
+| What | Exact name / identifier |
 |---|---|
-| bash/ | Bash instructions |
-| powershell/ | PowerShell instructions |
-| terraform/ | Terraform configuration and example variables file |
-| images/ | Lab screenshots |
-| SCREENSHOTS.md | Screenshot evidence checklist |
+| Terraform-managed resource address | `azurerm_storage_account.lab04` |
+| Azure resource type | `Microsoft.Storage/storageAccounts` |
+| Physical Storage Account name | Read from `terraform output -raw storage_account_name`; do not guess or rename it |
+| Student resource group | `rg-tf004-studentNN` |
+| Resource-group lock | `PMWI-Protect-ResourceGroup` |
+| Storage-account lock | `PMWI-Protect-StorageAccount` |
 
-Follow the instructions for your selected shell. Bash and PowerShell procedures are documented separately.
+The Terraform address and the Azure Storage Account name are not the same thing. Use the Terraform address for Terraform state commands. Use the output value for Azure CLI commands.
 
-## Lab activities
+## The six-stage workflow
 
-### 1. Verify the environment
+| Stage | Activity | Main commands | Checkpoint |
+|---|---|---|---|
+| 1 | Prepare the environment | `az account show`, `az group show`, `terraform version` | Correct account, subscription, RG and CLI |
+| 2 | Understand the configuration | Inspect `.tf` files and `terraform.tfvars` | Identify the protected resource |
+| 3 | Initialise and validate | `terraform init`, `fmt`, `validate` | Provider installed; configuration valid |
+| 4 | Plan and deploy | `terraform plan`, `show`, `apply` | Only the intended Storage Account created |
+| 5 | Change and inspect | `terraform state`, `output`, replication update | LRS → GRS → LRS verified |
+| 6 | Final protection check | `terraform plan`, `state`, Azure CLI, lock list | Storage Account and both locks remain |
 
-Confirm the Terraform version, Azure account, active subscription, and working directory.
+Choose exactly one shell guide:
 
-### 2. Initialize Terraform
+- [Bash instructions](bash/README.md)
+- [PowerShell instructions](powershell/README.md)
 
-Initialize the working directory and download the required provider. Review the generated dependency lock file.
+## Stage 1 — Prepare the environment
 
-### 3. Format and validate
+Confirm your identity, subscription, resource group and Terraform version. The resource group must already exist. If any check identifies the wrong student or subscription, stop and contact the instructor.
 
-Run terraform fmt to format the configuration, then run terraform fmt -check and terraform validate. Resolve any errors before continuing.
+**Checkpoint:** the signed-in identity and resource group must correspond to the same student.
 
-### 4. Create and review a plan
+## Stage 2 — Understand the configuration
 
-Generate a Terraform execution plan using terraform plan -out=lab04.tfplan. Inspect the saved plan using terraform show lab04.tfplan. Confirm that the plan creates only the intended Storage Account in your assigned resource group.
+Open the `terraform/` directory and inspect:
 
-### 5. Apply the plan
+- `versions.tf` — Terraform and provider version constraints;
+- `provider.tf` — AzureRM provider configuration;
+- `variables.tf` — configurable inputs and validation;
+- `main.tf` — data source for the existing student resource group and the Storage Account resource;
+- `outputs.tf` — values returned after deployment;
+- `terraform.tfvars.example` — example input values;
+- `.terraform.lock.hcl` — selected provider version and checksums.
 
-Review the plan before applying it. Proceed only after you have confirmed that the proposed changes are correct.
+The resource group is looked up; it is not created by this lab. The Storage Account is the resource Terraform manages.
 
-### 6. Inspect state and outputs
+**Checkpoint:** identify `azurerm_storage_account.lab04`. This is the protected Lab04 resource. Do not rename it, replace it or delete it.
 
-Inspect the Terraform state and output values. Compare the Terraform results with the resource visible in Azure.
+## Stage 3 — Initialise and validate
 
-### 7. Modify the configuration
+Run `terraform init`, `terraform fmt -check` and `terraform validate`. Resolve errors before planning. Inspect `terraform providers` and confirm AzureRM `4.74.0`.
 
-Change the Storage Account replication setting from LRS to GRS. Generate and review a new plan, confirm that Terraform proposes an in-place update, and apply it. Verify the GRS setting in Azure.
+**Checkpoint:** initialisation and validation complete without errors; the lock file remains unchanged.
 
-### 8. Restore the original configuration
+## Stage 4 — Plan and deploy
 
-Change the replication setting from GRS back to LRS. Review and apply the plan, then verify that the original LRS configuration has been restored.
+Create a saved plan, inspect it, and check all proposed actions before applying. The initial plan should create one Storage Account and must not create or delete a resource group.
 
-### 9. Destroy the lab resource
+Use the exact saved plan you reviewed when applying. Do not make configuration changes between reviewing and applying it.
 
-Generate and review a destroy plan. Confirm that it targets only the Storage Account created by this lab. Apply the reviewed plan and verify that the Storage Account has been removed.
+**Checkpoint:** one intended Storage Account exists in your own resource group. Record its physical Azure name using `terraform output -raw storage_account_name`.
 
-## Validation
+## Stage 5 — Change and inspect
 
-Use the following commands at the appropriate stages of the lab:
+Inspect the Terraform state and outputs. Change `account_replication_type` from `LRS` to `GRS`, generate a new saved plan, inspect it, then apply that plan. Verify the resulting setting in Azure. Restore the configuration to `LRS`, plan and apply the reverse change, and verify again.
 
-```shell
-terraform version
-terraform providers
-terraform fmt -check
-terraform validate
-terraform plan
-terraform show
-terraform state list
-terraform output
-```
+The replication change must be an in-place update. If Terraform proposes to destroy and recreate, replace, or delete **`azurerm_storage_account.lab04`**, stop and ask the instructor to review the plan. Do not apply it.
 
-Successful validation should confirm the required Terraform and provider versions, correctly formatted configuration, and a valid execution plan.
+**Checkpoint:** Azure and Terraform both report `LRS` after the restoration step.
 
-## Expected results
+## Stage 6 — Final protection check (READ-ONLY)
 
-By the end of the lab, you should have demonstrated the complete Terraform workflow: initialization, validation, planning, applying, inspecting state, updating infrastructure, and destroying the lab-created resource.
+This stage replaces the former destroy exercise. **Nothing is deleted in Stage 6.** The Lab04 Storage Account remains in Azure, together with the cloned course repository.
 
-The Azure Storage Account should be removed during cleanup. Your assigned student resource group must remain in place.
+1. Confirm Terraform still tracks `azurerm_storage_account.lab04`.
+2. Confirm Azure still contains the physical Storage Account name returned by `terraform output -raw storage_account_name`.
+3. Confirm the Storage Account replication setting is `LRS`.
+4. Confirm the student resource group still exists.
+5. Confirm the protection locks `PMWI-Protect-ResourceGroup` and `PMWI-Protect-StorageAccount` remain in place, where assigned.
+6. Run and inspect a final Terraform plan. It should report no changes when the configuration and deployed resource are in sync.
 
-## Safety and cost awareness
+**Checkpoint:** the Storage Account is present, its repository contents have not been intentionally altered, Terraform state still tracks it, and protection locks remain. Tell the instructor if any check fails.
 
-- Azure resources can incur charges while deployed.
-- Review every execution plan before applying it.
-- Use only your assigned student resource group.
-- Do not modify or delete resources belonging to other students.
-- Do not destroy the assigned student resource group.
-- Complete the cleanup procedure at the end of the lab.
+## Safety and cost controls
 
-## Files that must not be committed
+- Work only in your assigned resource group.
+- Review every plan before applying it.
+- **Never delete, replace, rename or recreate `azurerm_storage_account.lab04`.**
+- **Never remove `PMWI-Protect-ResourceGroup` or `PMWI-Protect-StorageAccount`.**
+- **Do not run `terraform destroy`, `terraform plan -destroy`, or any equivalent deletion workflow in this lab.**
+- Do not use `terraform apply -auto-approve`.
+- Do not run `terraform init -upgrade`.
+- Do not share or commit state, saved plans, credentials or secrets.
+- The final stage is read-only verification, not resource cleanup.
 
-The following are student-specific or temporary files and must remain excluded from Git:
+## Completion criteria
 
-- terraform.tfvars
-- Terraform state files
-- Saved Terraform plan files
-- The .terraform working directory
-
-The .terraform.lock.hcl dependency lock file is part of the course configuration and should be committed.
+- [ ] Correct student identity, subscription and resource group verified.
+- [ ] Terraform CLI `1.12.2` verified.
+- [ ] Configuration and provider lock file inspected.
+- [ ] `terraform init`, `fmt -check` and `validate` successful.
+- [ ] Initial plan reviewed and approved.
+- [ ] Storage Account deployed and verified.
+- [ ] Physical Storage Account name recorded from Terraform output.
+- [ ] Terraform state and outputs inspected.
+- [ ] LRS → GRS change reviewed, applied and verified.
+- [ ] GRS → LRS restoration reviewed, applied and verified.
+- [ ] Final plan reviewed; no unintended changes.
+- [ ] `azurerm_storage_account.lab04` remains in Terraform state.
+- [ ] Azure Storage Account remains present in the assigned resource group.
+- [ ] `PMWI-Protect-ResourceGroup` remains in place.
+- [ ] `PMWI-Protect-StorageAccount` remains in place, where assigned.
+- [ ] No deletion, replacement or unlock operation performed.
 
 ## Troubleshooting
 
-If Terraform initialization fails, check the Terraform version, provider configuration, Azure access, and network connectivity.
-
-If validation fails, review the reported file and line number and correct the configuration before planning.
-
-If Azure reports an authorization or subscription error, confirm that you are signed in with the correct student account and have selected the training subscription.
-
-If a Storage Account name is unavailable, choose another name that satisfies the naming rules in the Terraform variable validation.
-
-## Completion checklist
-
-- [ ] Terraform CLI version verified.
-- [ ] Azure account and subscription verified.
-- [ ] Terraform initialized successfully.
-- [ ] Dependency lock file generated.
-- [ ] Configuration formatted and validated.
-- [ ] Execution plan reviewed.
-- [ ] Storage Account deployed and verified.
-- [ ] Terraform state and outputs inspected.
-- [ ] Configuration change applied and verified.
-- [ ] Original configuration restored.
-- [ ] Storage Account destroyed and deletion verified.
-- [ ] Student resource group retained.
-
-## Screenshot evidence
-
-### Bash evidence
-
-![terraform working directory](images/01-bash-terraform-working-directory.png)
-
-![terraform version](images/02-bash-terraform-version.png)
-
-![version constraints](images/04-bash-version-constraints.png)
-
-![azurerm provider configuration](images/05-bash-azurerm-provider-configuration.png)
-
-![main terraform configuration](images/09-bash-main-terraform-configuration.png)
-
-![provider lock file](images/11-bash-provider-lock-file.png)
-
-![terraform init](images/12-bash-terraform-init.png)
-
-![terraform format check](images/13-bash-terraform-format-check.png)
-
-![terraform validation](images/14-bash-terraform-validation.png)
-
-![04 plan apply](images/bash-04-plan-apply.png)
-
-![05 azure verification](images/bash-05-azure-verification.png)
-
-![06 cleanup](images/bash-06-cleanup.png)
-
-### PowerShell evidence
-
-![terraform working directory](images/01-powershell-terraform-working-directory.png)
-
-![terraform version](images/02-powershell-terraform-version.png)
-
-![version constraints](images/04-powershell-version-constraints.png)
-
-![azurerm provider configuration](images/05-powershell-azurerm-provider-configuration.png)
-
-![provider lock file](images/10-powershell-provider-lock-file.png)
-
-![terraform init](images/11-powershell-terraform-init.png)
-
-![terraform format check](images/12-powershell-terraform-format-check.png)
-
-![terraform validation](images/13-powershell-terraform-validation.png)
-
-![04 plan apply](images/powershell-04-plan-apply.png)
-
-![05 azure verification](images/powershell-05-azure-verification.png)
-
-![06 cleanup](images/powershell-06-cleanup.png)
-
-## Supporting instructions
-- Bash: see the bash/ directory.
-- PowerShell: see the powershell/ directory.
-- Screenshot evidence: see SCREENSHOTS.md.
-
-<!-- PMWI-DAY01-SCREENSHOTS:START -->
-
-## Screenshot evidence and visual references
-
-This section consolidates the module's SCREENSHOTS.md checklist into the lab README. The checklist content is preserved, and available image files are embedded below.
-
-# Lab04 - Screenshot Evidence Checklist
-
-## 1. Reused baseline evidence from Lab03
-
-These screenshots demonstrate the common Terraform environment and configuration steps.
-They have been copied into the Lab04 images directory without changing the originals.
-
-| Shell | Screenshot |
+| Symptom | Action |
 |---|---|
-| Bash | 01-bash-terraform-working-directory.png |
-| Bash | 02-bash-terraform-version.png |
-| Bash | 04-bash-version-constraints.png |
-| Bash | 05-bash-azurerm-provider-configuration.png |
-| Bash | 09-bash-main-terraform-configuration.png |
-| Bash | 11-bash-provider-lock-file.png |
-| Bash | 12-bash-terraform-init.png |
-| Bash | 13-bash-terraform-format-check.png |
-| Bash | 14-bash-terraform-validation.png |
-| PowerShell | 01-powershell-terraform-working-directory.png |
-| PowerShell | 02-powershell-terraform-version.png |
-| PowerShell | 04-powershell-version-constraints.png |
-| PowerShell | 05-powershell-azurerm-provider-configuration.png |
-| PowerShell | 10-powershell-provider-lock-file.png |
-| PowerShell | 11-powershell-terraform-init.png |
-| PowerShell | 12-powershell-terraform-format-check.png |
-| PowerShell | 13-powershell-terraform-validation.png |
-
-## 2. New Lab04 evidence captured
-
-All six screenshots are present in the images directory.
-
-### Bash
-
-| Number | Filename | Evidence | Complete |
-|---|---|---|---|
-| 01 | bash-04-plan-apply.png | Saved Terraform plan displayed; does not independently prove apply | [x] |
-| 02 | bash-05-azure-verification.png | Azure Storage Account verification | [x] |
-| 03 | bash-06-cleanup.png | Terraform cleanup and Azure deletion verification | [x] |
-
-### PowerShell
-
-| Number | Filename | Evidence | Complete |
-|---|---|---|---|
-| 01 | powershell-04-plan-apply.png | Saved Terraform plan displayed; does not independently prove apply | [x] |
-| 02 | powershell-05-azure-verification.png | Azure Storage Account verification | [x] |
-| 03 | powershell-06-cleanup.png | Terraform cleanup and Azure deletion verification | [x] |
-
-## 3. Screenshot standards
-
-- Save all screenshots in the images/ directory.
-- Use genuine terminal or Azure Portal evidence.
-- Keep commands and output readable.
-- Redact credentials, tokens and secrets.
-- Do not include Terraform state files, saved plans or credentials.
-- Retain the Bash and PowerShell filename prefixes.
-
-## 4. Instructor verification
-
-- [x] Baseline Bash screenshots present.
-- [x] Baseline PowerShell screenshots present.
-- [x] Terraform CLI version 1.12.2 verified.
-- [x] AzureRM provider version 4.74.0 verified.
-- [x] Storage Account deployment completed during the practical exercise.
-- [x] LRS-to-GRS modification completed.
-- [x] GRS-to-LRS restoration completed.
-- [x] Storage Account destruction completed.
-- [x] Student resource group retained.
-
-## 5. Evidence clarification
-
-The Bash and PowerShell plan screenshots show saved Terraform plans only. They do not independently prove successful deployment.
-
-The Storage Account was successfully deployed, its replication configuration was changed from LRS to GRS and restored to LRS, and the resource was subsequently destroyed during the practical exercise.
-
-Azure verification and cleanup screenshots provide supporting evidence of the resource configuration and final deletion.
-
-## Screenshot gallery
-
-The following genuine lab captures are available with this lab. They are stored in the module's image/evidence folders.
-
-### 01-bash-terraform-working-directory.png
-
-![01-bash-terraform-working-directory.png](images/01-bash-terraform-working-directory.png)
-
-### 02-bash-terraform-version.png
-
-![02-bash-terraform-version.png](images/02-bash-terraform-version.png)
-
-### 04-bash-version-constraints.png
-
-![04-bash-version-constraints.png](images/04-bash-version-constraints.png)
-
-### 05-bash-azurerm-provider-configuration.png
-
-![05-bash-azurerm-provider-configuration.png](images/05-bash-azurerm-provider-configuration.png)
-
-### 09-bash-main-terraform-configuration.png
-
-![09-bash-main-terraform-configuration.png](images/09-bash-main-terraform-configuration.png)
-
-### 11-bash-provider-lock-file.png
-
-![11-bash-provider-lock-file.png](images/11-bash-provider-lock-file.png)
-
-### 12-bash-terraform-init.png
-
-![12-bash-terraform-init.png](images/12-bash-terraform-init.png)
-
-### 13-bash-terraform-format-check.png
-
-![13-bash-terraform-format-check.png](images/13-bash-terraform-format-check.png)
-
-### 14-bash-terraform-validation.png
-
-![14-bash-terraform-validation.png](images/14-bash-terraform-validation.png)
-
-### 01-powershell-terraform-working-directory.png
-
-![01-powershell-terraform-working-directory.png](images/01-powershell-terraform-working-directory.png)
-
-### 02-powershell-terraform-version.png
-
-![02-powershell-terraform-version.png](images/02-powershell-terraform-version.png)
-
-### 04-powershell-version-constraints.png
-
-![04-powershell-version-constraints.png](images/04-powershell-version-constraints.png)
-
-### 05-powershell-azurerm-provider-configuration.png
-
-![05-powershell-azurerm-provider-configuration.png](images/05-powershell-azurerm-provider-configuration.png)
-
-### 10-powershell-provider-lock-file.png
-
-![10-powershell-provider-lock-file.png](images/10-powershell-provider-lock-file.png)
-
-### 11-powershell-terraform-init.png
-
-![11-powershell-terraform-init.png](images/11-powershell-terraform-init.png)
-
-### 12-powershell-terraform-format-check.png
-
-![12-powershell-terraform-format-check.png](images/12-powershell-terraform-format-check.png)
-
-### 13-powershell-terraform-validation.png
-
-![13-powershell-terraform-validation.png](images/13-powershell-terraform-validation.png)
-
-### bash-04-plan-apply.png
-
-![bash-04-plan-apply.png](images/bash-04-plan-apply.png)
-
-### bash-05-azure-verification.png
-
-![bash-05-azure-verification.png](images/bash-05-azure-verification.png)
-
-### bash-06-cleanup.png
-
-![bash-06-cleanup.png](images/bash-06-cleanup.png)
-
-### powershell-04-plan-apply.png
-
-![powershell-04-plan-apply.png](images/powershell-04-plan-apply.png)
-
-### powershell-05-azure-verification.png
-
-![powershell-05-azure-verification.png](images/powershell-05-azure-verification.png)
-
-### powershell-06-cleanup.png
-
-![powershell-06-cleanup.png](images/powershell-06-cleanup.png)
-
-<!-- PMWI-DAY01-SCREENSHOTS:END -->
-
-<!-- PMWI-DAY01-INLINE-IMAGES:START -->
-
-<!-- PMWI-DAY01-NAV:START -->
-
-## Lab instructions
-
-- [Bash lab instructions](bash/README.md)
-- [PowerShell lab instructions](powershell/README.md)
-
-The screenshot register is available in [SCREENSHOTS.md](SCREENSHOTS.md).
-
-<!-- PMWI-DAY01-NAV:END -->
+| Wrong subscription or identity | Stop; sign in with the assigned work/school account and select `Terraform`. |
+| Resource group not found | Stop; ask the instructor to verify student allocation. |
+| Provider version mismatch | Check `versions.tf` and `.terraform.lock.hcl`; do not run `init -upgrade`. |
+| Storage Account name unavailable | Use the course's existing name-generation/preflight procedure; do not invent a non-compliant name. |
+| Plan includes resource-group creation/deletion | Stop; inspect the configuration and ask the instructor. |
+| Plan proposes Storage Account replacement or deletion | **STOP. Do not apply.** The account contains the cloned repository. Ask the instructor. |
+| Either protection lock is missing | Stop and notify the instructor; do not create, remove or change locks unless specifically authorised as instructor. |
+| State and Azure differ | Stop; do not delete state or run `state rm`; ask the instructor. |
+
+## Evidence
+
+Use `SCREENSHOTS.md` for the required evidence list. Capture genuine output from your own environment. Redact tokens, credentials and sensitive values.
