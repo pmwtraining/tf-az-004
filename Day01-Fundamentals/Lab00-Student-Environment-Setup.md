@@ -115,9 +115,9 @@ You can open a second browser tab for the Azure portal while keeping the Cloud S
 
    | Field | Required selection |
    |---|---|
-   | Subscription | PMWI training subscription (`Terrafom`) |
+   | Subscription | PMWI training subscription (`Terraform`) |
    | Resource group | **Use existing** → your assigned resource group, e.g. `rg-tf004-student01` |
-   | Storage account name | Your own globally unique name, 3–24 characters, lowercase letters and numbers only |
+   | Storage account name | Your instructor-assigned, globally unique storage account name |
    | Region | `Norway East` (`norwayeast`), if available and permitted |
    | Performance | `Standard` |
    | Redundancy | `LRS`, if available and permitted |
