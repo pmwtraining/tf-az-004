@@ -52,7 +52,7 @@ Only after instructor authorization, run `terraform apply`. Verify the VM and su
 5. Run `terraform destroy` and approve only after reviewing the displayed plan.
 6. Verify the VM, NIC, public IP, NSG, subnet and VNet are removed.
 7. Confirm the student resource group remains. Never delete it.
-8. After instructor confirmation and evidence retention, remove local state/working files as directed.
+8. After instructor confirmation, remove local state/working files as directed.
 
 ## 8. Clear the secret
 ```powershell
