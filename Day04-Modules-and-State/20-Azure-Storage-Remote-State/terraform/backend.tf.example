@@ -1,0 +1,15 @@
+# TEMPLATE ONLY.
+# Copy to backend.tf and replace every placeholder with the values assigned
+# to this student. Do not commit the resulting student-specific backend.tf.
+# Backend blocks do not support Terraform input variables.
+
+terraform {
+  backend "azurerm" {
+    use_cli              = true
+    use_azuread_auth     = true
+    tenant_id            = "REPLACE-WITH-ASSIGNED-TENANT-ID"
+    storage_account_name = "REPLACE-WITH-ASSIGNED-STORAGE-ACCOUNT"
+    container_name       = "REPLACE-WITH-ASSIGNED-PRIVATE-CONTAINER"
+    key                  = "REPLACE-WITH-ASSIGNED-STATE-KEY"
+  }
+}
