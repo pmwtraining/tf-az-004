@@ -8,7 +8,7 @@ locals {
   rootname         = "pmwtf-${var.yourname}-${var.location}"
   trimmed_rootname = "pmwtf${var.yourname}${var.location}"
   tags = {
-    "costCenter" = "BrightCubesInternal"
+    "costCenter" = "Internal"
     "owner"      = var.yourname
     "region"     = var.location
   }
