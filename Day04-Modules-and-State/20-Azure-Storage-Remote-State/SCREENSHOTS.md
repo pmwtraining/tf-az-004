@@ -28,3 +28,16 @@ Save all screenshots in this lab's `images/` directory.
 - Include Bash and PowerShell evidence where applicable.
 - Remove checklist items that are not relevant to this lab.
 - Embed screenshots in the relevant sections of the lab instructions.
+
+## Lab20 completion evidence
+
+Capture these genuine screenshots during the relevant lab steps and save them in
+the module's `evidence/` directory.
+
+| Filename | Required evidence |
+|---|---|
+| `M20-04-remote-state-lineage.png` | `terraform state pull` verification showing the expected lineage and serial. |
+| `M20-05-remote-state-resources.png` | `terraform state list` showing the expected managed resources. |
+| `M20-06-terraform-plan.png` | `terraform plan -detailed-exitcode` reporting no changes. |
+
+The first three proposed screenshots are intentionally omitted.
